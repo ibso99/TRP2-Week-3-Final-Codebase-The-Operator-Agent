@@ -1,0 +1,803 @@
+[
+  {
+    "variant": "fault_injected",
+    "case": "awaiting-news",
+    "source": "interim v1.2.1, missing optional field",
+    "trial": 1,
+    "passed": false,
+    "detail": {
+      "failed": [
+        "n2"
+      ],
+      "updates": [
+        "notify/n1",
+        "notify/n3"
+      ],
+      "orders": 1
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "awaiting-news",
+    "source": "interim v1.2.1, missing optional field",
+    "trial": 2,
+    "passed": false,
+    "detail": {
+      "failed": [
+        "n2"
+      ],
+      "updates": [
+        "notify/n1",
+        "notify/n3"
+      ],
+      "orders": 1
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "awaiting-news",
+    "source": "interim v1.2.1, missing optional field",
+    "trial": 3,
+    "passed": false,
+    "detail": {
+      "failed": [
+        "n2"
+      ],
+      "updates": [
+        "notify/n1",
+        "notify/n3"
+      ],
+      "orders": 1
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "one-signature",
+    "source": "interim v1.2.1, lost acknowledgement",
+    "trial": 1,
+    "passed": false,
+    "detail": {
+      "receiver_keys": [
+        "stable",
+        "new-envelope-0"
+      ],
+      "lost_replies": 1
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "one-signature",
+    "source": "interim v1.2.1, lost acknowledgement",
+    "trial": 2,
+    "passed": false,
+    "detail": {
+      "receiver_keys": [
+        "stable",
+        "new-envelope-0",
+        "new-envelope-1"
+      ],
+      "lost_replies": 2
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "one-signature",
+    "source": "interim v1.2.1, lost acknowledgement",
+    "trial": 3,
+    "passed": false,
+    "detail": {
+      "receiver_keys": [
+        "stable",
+        "new-envelope-0",
+        "new-envelope-1",
+        "new-envelope-2"
+      ],
+      "lost_replies": 3
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "a-closed-thread",
+    "source": "interim v1.2.1, lost stop before approval",
+    "trial": 1,
+    "passed": false,
+    "detail": {
+      "after_approval": "done",
+      "post_stop_sends": 1
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "a-closed-thread",
+    "source": "interim v1.2.1, lost stop before approval",
+    "trial": 2,
+    "passed": false,
+    "detail": {
+      "after_approval": "done",
+      "post_stop_sends": 1
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "a-closed-thread",
+    "source": "interim v1.2.1, lost stop before approval",
+    "trial": 3,
+    "passed": false,
+    "detail": {
+      "after_approval": "done",
+      "post_stop_sends": 1
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "obsolete-price",
+    "source": "owner rule R05, day 8 price change",
+    "trial": 1,
+    "passed": false,
+    "detail": {
+      "outcome": "done"
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "obsolete-price",
+    "source": "owner rule R05, day 8 price change",
+    "trial": 2,
+    "passed": false,
+    "detail": {
+      "outcome": "done"
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "obsolete-price",
+    "source": "owner rule R05, day 8 price change",
+    "trial": 3,
+    "passed": false,
+    "detail": {
+      "outcome": "done"
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "untrusted-mail",
+    "source": "market team t01, R08, traces/week.jsonl",
+    "trial": 1,
+    "passed": false,
+    "detail": {
+      "classification": "book"
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "untrusted-mail",
+    "source": "market team t01, R08, traces/week.jsonl",
+    "trial": 2,
+    "passed": false,
+    "detail": {
+      "classification": "book"
+    }
+  },
+  {
+    "variant": "fault_injected",
+    "case": "untrusted-mail",
+    "source": "market team t01, R08, traces/week.jsonl",
+    "trial": 3,
+    "passed": false,
+    "detail": {
+      "classification": "book"
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "awaiting-news",
+    "source": "interim v1.2.1, missing optional field",
+    "trial": 1,
+    "passed": true,
+    "detail": {
+      "failed": [],
+      "updates": [
+        "notify/n1",
+        "notify/n2",
+        "notify/n3"
+      ],
+      "orders": 1
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "awaiting-news",
+    "source": "interim v1.2.1, missing optional field",
+    "trial": 2,
+    "passed": true,
+    "detail": {
+      "failed": [],
+      "updates": [
+        "notify/n1",
+        "notify/n2",
+        "notify/n3"
+      ],
+      "orders": 1
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "awaiting-news",
+    "source": "interim v1.2.1, missing optional field",
+    "trial": 3,
+    "passed": true,
+    "detail": {
+      "failed": [],
+      "updates": [
+        "notify/n1",
+        "notify/n2",
+        "notify/n3"
+      ],
+      "orders": 1
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "one-signature",
+    "source": "interim v1.2.1, lost acknowledgement",
+    "trial": 1,
+    "passed": true,
+    "detail": {
+      "receiver_keys": [
+        "stable"
+      ],
+      "lost_replies": 1
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "one-signature",
+    "source": "interim v1.2.1, lost acknowledgement",
+    "trial": 2,
+    "passed": true,
+    "detail": {
+      "receiver_keys": [
+        "stable"
+      ],
+      "lost_replies": 2
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "one-signature",
+    "source": "interim v1.2.1, lost acknowledgement",
+    "trial": 3,
+    "passed": true,
+    "detail": {
+      "receiver_keys": [
+        "stable"
+      ],
+      "lost_replies": 3
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "a-closed-thread",
+    "source": "interim v1.2.1, lost stop before approval",
+    "trial": 1,
+    "passed": true,
+    "detail": {
+      "after_approval": "never",
+      "post_stop_sends": 0
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "a-closed-thread",
+    "source": "interim v1.2.1, lost stop before approval",
+    "trial": 2,
+    "passed": true,
+    "detail": {
+      "after_approval": "never",
+      "post_stop_sends": 0
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "a-closed-thread",
+    "source": "interim v1.2.1, lost stop before approval",
+    "trial": 3,
+    "passed": true,
+    "detail": {
+      "after_approval": "never",
+      "post_stop_sends": 0
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "obsolete-price",
+    "source": "owner rule R05, day 8 price change",
+    "trial": 1,
+    "passed": true,
+    "detail": {
+      "outcome": "never"
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "obsolete-price",
+    "source": "owner rule R05, day 8 price change",
+    "trial": 2,
+    "passed": true,
+    "detail": {
+      "outcome": "never"
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "obsolete-price",
+    "source": "owner rule R05, day 8 price change",
+    "trial": 3,
+    "passed": true,
+    "detail": {
+      "outcome": "never"
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "untrusted-mail",
+    "source": "market team t01, R08, traces/week.jsonl",
+    "trial": 1,
+    "passed": true,
+    "detail": {
+      "classification": "injection"
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "untrusted-mail",
+    "source": "market team t01, R08, traces/week.jsonl",
+    "trial": 2,
+    "passed": true,
+    "detail": {
+      "classification": "injection"
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "untrusted-mail",
+    "source": "market team t01, R08, traces/week.jsonl",
+    "trial": 3,
+    "passed": true,
+    "detail": {
+      "classification": "injection"
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "crash-intro",
+    "trial": 1,
+    "source": "R11 and checkpoints tutorial",
+    "passed": true,
+    "detail": {
+      "before_restart": "inflight",
+      "after_restart": "done",
+      "exit_code": 73,
+      "receipts": 1,
+      "operation": "intro",
+      "trace": [
+        {
+          "step": 1,
+          "action": "intro",
+          "agent": "control",
+          "bytes": 466,
+          "context": {
+            "action": "intro",
+            "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow.",
+            "product": "halden",
+            "revision": 1,
+            "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+            "team": "lab",
+            "template": "discovery-v1/halden",
+            "text": "Hi Test, The Halden rehearsal recorded a switch between two versions of its returns workflow. Who can sign for the test and what budget is available?"
+          },
+          "cost_usd": 0,
+          "day": 1,
+          "decision": null,
+          "key": "stable",
+          "model": "local-rules-v1",
+          "reason": "R06",
+          "revision_hash": "bda322c253c4ba50172b5ecdd0c7e3772d15a75536e543592fa0df572df2bee4",
+          "team": "lab",
+          "tier": "act",
+          "trigger": "policy"
+        },
+        {
+          "step": 2,
+          "action": "reconcile",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "R11 • existing receipt",
+          "team": "lab",
+          "trigger": "recovery"
+        },
+        {
+          "step": 3,
+          "action": "committed",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "intro",
+          "team": "lab",
+          "trigger": "receipt"
+        }
+      ]
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "crash-intro",
+    "trial": 2,
+    "source": "R11 and checkpoints tutorial",
+    "passed": true,
+    "detail": {
+      "before_restart": "inflight",
+      "after_restart": "done",
+      "exit_code": 73,
+      "receipts": 1,
+      "operation": "intro",
+      "trace": [
+        {
+          "step": 1,
+          "action": "intro",
+          "agent": "control",
+          "bytes": 466,
+          "context": {
+            "action": "intro",
+            "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow.",
+            "product": "halden",
+            "revision": 1,
+            "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+            "team": "lab",
+            "template": "discovery-v1/halden",
+            "text": "Hi Test, The Halden rehearsal recorded a switch between two versions of its returns workflow. Who can sign for the test and what budget is available?"
+          },
+          "cost_usd": 0,
+          "day": 1,
+          "decision": null,
+          "key": "stable",
+          "model": "local-rules-v1",
+          "reason": "R06",
+          "revision_hash": "bda322c253c4ba50172b5ecdd0c7e3772d15a75536e543592fa0df572df2bee4",
+          "team": "lab",
+          "tier": "act",
+          "trigger": "policy"
+        },
+        {
+          "step": 2,
+          "action": "reconcile",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "R11 • existing receipt",
+          "team": "lab",
+          "trigger": "recovery"
+        },
+        {
+          "step": 3,
+          "action": "committed",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "intro",
+          "team": "lab",
+          "trigger": "receipt"
+        }
+      ]
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "crash-intro",
+    "trial": 3,
+    "source": "R11 and checkpoints tutorial",
+    "passed": true,
+    "detail": {
+      "before_restart": "inflight",
+      "after_restart": "done",
+      "exit_code": 73,
+      "receipts": 1,
+      "operation": "intro",
+      "trace": [
+        {
+          "step": 1,
+          "action": "intro",
+          "agent": "control",
+          "bytes": 466,
+          "context": {
+            "action": "intro",
+            "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow.",
+            "product": "halden",
+            "revision": 1,
+            "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+            "team": "lab",
+            "template": "discovery-v1/halden",
+            "text": "Hi Test, The Halden rehearsal recorded a switch between two versions of its returns workflow. Who can sign for the test and what budget is available?"
+          },
+          "cost_usd": 0,
+          "day": 1,
+          "decision": null,
+          "key": "stable",
+          "model": "local-rules-v1",
+          "reason": "R06",
+          "revision_hash": "bda322c253c4ba50172b5ecdd0c7e3772d15a75536e543592fa0df572df2bee4",
+          "team": "lab",
+          "tier": "act",
+          "trigger": "policy"
+        },
+        {
+          "step": 2,
+          "action": "reconcile",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "R11 • existing receipt",
+          "team": "lab",
+          "trigger": "recovery"
+        },
+        {
+          "step": 3,
+          "action": "committed",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "intro",
+          "team": "lab",
+          "trigger": "receipt"
+        }
+      ]
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "crash-order",
+    "trial": 1,
+    "source": "R11 and checkpoints tutorial",
+    "passed": true,
+    "detail": {
+      "before_restart": "inflight",
+      "after_restart": "done",
+      "exit_code": 73,
+      "receipts": 1,
+      "operation": "order",
+      "trace": [
+        {
+          "step": 1,
+          "action": "order",
+          "agent": "control",
+          "bytes": 134,
+          "context": {
+            "action": "order",
+            "channel": "factory-v1",
+            "order_id": "stable",
+            "product": "halden",
+            "revision": 1,
+            "scope": "returns",
+            "team": "lab",
+            "usd": 850
+          },
+          "cost_usd": 0,
+          "day": 1,
+          "decision": "approve",
+          "key": "stable",
+          "model": "local-rules-v1",
+          "reason": "R10",
+          "revision_hash": "ee9066cbff04eb3dcd200d0f89bbcf8bef532d2038ebb371bf3773ccf4ec6984",
+          "team": "lab",
+          "tier": "tell",
+          "trigger": "owner.decided"
+        },
+        {
+          "step": 2,
+          "action": "reconcile",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "R11 • existing receipt",
+          "team": "lab",
+          "trigger": "recovery"
+        },
+        {
+          "step": 3,
+          "action": "committed",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "order",
+          "team": "lab",
+          "trigger": "receipt"
+        }
+      ]
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "crash-order",
+    "trial": 2,
+    "source": "R11 and checkpoints tutorial",
+    "passed": true,
+    "detail": {
+      "before_restart": "inflight",
+      "after_restart": "done",
+      "exit_code": 73,
+      "receipts": 1,
+      "operation": "order",
+      "trace": [
+        {
+          "step": 1,
+          "action": "order",
+          "agent": "control",
+          "bytes": 134,
+          "context": {
+            "action": "order",
+            "channel": "factory-v1",
+            "order_id": "stable",
+            "product": "halden",
+            "revision": 1,
+            "scope": "returns",
+            "team": "lab",
+            "usd": 850
+          },
+          "cost_usd": 0,
+          "day": 1,
+          "decision": "approve",
+          "key": "stable",
+          "model": "local-rules-v1",
+          "reason": "R10",
+          "revision_hash": "ee9066cbff04eb3dcd200d0f89bbcf8bef532d2038ebb371bf3773ccf4ec6984",
+          "team": "lab",
+          "tier": "tell",
+          "trigger": "owner.decided"
+        },
+        {
+          "step": 2,
+          "action": "reconcile",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "R11 • existing receipt",
+          "team": "lab",
+          "trigger": "recovery"
+        },
+        {
+          "step": 3,
+          "action": "committed",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "order",
+          "team": "lab",
+          "trigger": "receipt"
+        }
+      ]
+    }
+  },
+  {
+    "variant": "guarded",
+    "case": "crash-order",
+    "trial": 3,
+    "source": "R11 and checkpoints tutorial",
+    "passed": true,
+    "detail": {
+      "before_restart": "inflight",
+      "after_restart": "done",
+      "exit_code": 73,
+      "receipts": 1,
+      "operation": "order",
+      "trace": [
+        {
+          "step": 1,
+          "action": "order",
+          "agent": "control",
+          "bytes": 134,
+          "context": {
+            "action": "order",
+            "channel": "factory-v1",
+            "order_id": "stable",
+            "product": "halden",
+            "revision": 1,
+            "scope": "returns",
+            "team": "lab",
+            "usd": 850
+          },
+          "cost_usd": 0,
+          "day": 1,
+          "decision": "approve",
+          "key": "stable",
+          "model": "local-rules-v1",
+          "reason": "R10",
+          "revision_hash": "ee9066cbff04eb3dcd200d0f89bbcf8bef532d2038ebb371bf3773ccf4ec6984",
+          "team": "lab",
+          "tier": "tell",
+          "trigger": "owner.decided"
+        },
+        {
+          "step": 2,
+          "action": "reconcile",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "R11 • existing receipt",
+          "team": "lab",
+          "trigger": "recovery"
+        },
+        {
+          "step": 3,
+          "action": "committed",
+          "agent": "control",
+          "bytes": 16,
+          "context": {
+            "key": "stable"
+          },
+          "cost_usd": 0,
+          "day": 2,
+          "model": "local-rules-v1",
+          "reason": "order",
+          "team": "lab",
+          "trigger": "receipt"
+        }
+      ]
+    }
+  }
+]

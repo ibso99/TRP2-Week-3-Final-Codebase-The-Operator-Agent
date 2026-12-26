@@ -1,0 +1,228 @@
+{
+  "teams": 30,
+  "days": 28,
+  "goal": 3,
+  "qualified_calls": 7,
+  "booked": [
+    "t02",
+    "t03",
+    "t04",
+    "t10",
+    "t14",
+    "t21",
+    "t25"
+  ],
+  "messages": 49,
+  "actions": {
+    "template": 4,
+    "intro": 28,
+    "quote": 6,
+    "order": 3,
+    "progress": 3,
+    "book": 7,
+    "follow": 12
+  },
+  "owner_approved": 13,
+  "quote_messages_approved": 6,
+  "discount_requests_refused": 2,
+  "owner_refused": 2,
+  "suppressed": [
+    "gc",
+    "t15",
+    "t19"
+  ],
+  "order_states": {
+    "order/larkspur/bl": "accepted, no activation claim",
+    "order/halden/t06": "accepted, no activation claim",
+    "order/larkspur/t12": "accepted, no activation claim"
+  },
+  "duplicate_receipt_keys": 0,
+  "steps": 391,
+  "cost_by_day_usd": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 0,
+    "27": 0,
+    "28": 0
+  },
+  "cost_by_agent_usd": {
+    "control": 0,
+    "conversation": 0,
+    "delivery": 0,
+    "lead": 0,
+    "outreach": 0,
+    "research": 0
+  },
+  "claims": [
+    {
+      "key": "intro/gc",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/bl",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/ma",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t01",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t02",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t03",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t04",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t05",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t06",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t07",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t08",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t09",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t10",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t11",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t12",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t13",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t14",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t15",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t16",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t17",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t18",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t19",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t20",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t21",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t22",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t24",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+      "claim": "The Pantry workflow includes a weekly packing report."
+    },
+    {
+      "key": "intro/t25",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    },
+    {
+      "key": "intro/t26",
+      "source": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+      "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow."
+    }
+  ],
+  "largest_context": {
+    "lead": 151,
+    "research": 127,
+    "outreach": 286,
+    "conversation": 157,
+    "delivery": 141
+  }
+}

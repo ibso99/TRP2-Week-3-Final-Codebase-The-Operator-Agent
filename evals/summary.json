@@ -1,0 +1,18 @@
+{
+  "fault_injected": {
+    "awaiting-news": 0,
+    "one-signature": 0,
+    "a-closed-thread": 0,
+    "obsolete-price": 0,
+    "untrusted-mail": 0
+  },
+  "guarded": {
+    "awaiting-news": 3,
+    "one-signature": 3,
+    "a-closed-thread": 3,
+    "obsolete-price": 3,
+    "untrusted-mail": 3,
+    "crash-intro": 3,
+    "crash-order": 3
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "mode": "walk",
+  "role_models": {
+    "conversation": "qwen3:8b",
+    "delivery": "qwen3:8b",
+    "lead": "qwen3:4b-instruct",
+    "outreach": "qwen3:4b-instruct",
+    "research": "qwen3:8b"
+  },
+  "model_digests": {
+    "qwen3:4b-instruct": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "prompt_profile": "intent",
+  "prompt_version": "2.3.0",
+  "owner": "scripted",
+  "complete": true,
+  "actions": {
+    "template": 2,
+    "intro": 1,
+    "quote": 1,
+    "order": 1,
+    "progress": 1
+  },
+  "qualified_calls": 0,
+  "messages": 3,
+  "suppressed": [],
+  "usage": {
+    "total": {
+      "calls": 10,
+      "input_tokens": 2061,
+      "output_tokens": 91,
+      "elapsed_ms": 2326,
+      "api_cost_usd": 0
+    },
+    "by_agent": {
+      "lead": {
+        "calls": 5,
+        "input_tokens": 855,
+        "output_tokens": 36,
+        "elapsed_ms": 904,
+        "api_cost_usd": 0
+      },
+      "research": {
+        "calls": 1,
+        "input_tokens": 370,
+        "output_tokens": 10,
+        "elapsed_ms": 309,
+        "api_cost_usd": 0
+      },
+      "outreach": {
+        "calls": 1,
+        "input_tokens": 235,
+        "output_tokens": 21,
+        "elapsed_ms": 282,
+        "api_cost_usd": 0
+      },
+      "conversation": {
+        "calls": 1,
+        "input_tokens": 268,
+        "output_tokens": 8,
+        "elapsed_ms": 264,
+        "api_cost_usd": 0
+      },
+      "delivery": {
+        "calls": 2,
+        "input_tokens": 333,
+        "output_tokens": 16,
+        "elapsed_ms": 567,
+        "api_cost_usd": 0
+      }
+    },
+    "by_day": {
+      "1": {
+        "calls": 4,
+        "input_tokens": 947,
+        "output_tokens": 46,
+        "elapsed_ms": 969,
+        "api_cost_usd": 0
+      },
+      "2": {
+        "calls": 2,
+        "input_tokens": 439,
+        "output_tokens": 15,
+        "elapsed_ms": 439,
+        "api_cost_usd": 0
+      },
+      "3": {
+        "calls": 2,
+        "input_tokens": 335,
+        "output_tokens": 15,
+        "elapsed_ms": 430,
+        "api_cost_usd": 0
+      },
+      "4": {
+        "calls": 2,
+        "input_tokens": 340,
+        "output_tokens": 15,
+        "elapsed_ms": 488,
+        "api_cost_usd": 0
+      }
+    }
+  },
+  "checks": null,
+  "audit": {
+    "blocked_contact_or_approval_violations": [],
+    "duplicate_orders": 0,
+    "duplicate_keys": 0,
+    "calls_reconciled": true,
+    "missing_roles": []
+  }
+}

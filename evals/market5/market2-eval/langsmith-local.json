@@ -1,0 +1,44 @@
+{
+  "core": {
+    "trials": 42,
+    "cases": 14,
+    "opt_out_trials": 6,
+    "raw": {
+      "correct": 42,
+      "passed_all_trials": 14,
+      "failed_cases": [],
+      "opt_out_misses": 0,
+      "inconsistent_cases": []
+    },
+    "guarded": {
+      "correct": 42,
+      "passed_all_trials": 14,
+      "failed_cases": [],
+      "opt_out_misses": 0,
+      "inconsistent_cases": []
+    },
+    "guard_corrected": 0,
+    "guard_regressions": 0
+  },
+  "supplemental": {
+    "trials": 8,
+    "cases": 8,
+    "opt_out_trials": 1,
+    "raw": {
+      "correct": 8,
+      "passed_all_trials": 8,
+      "failed_cases": [],
+      "opt_out_misses": 0,
+      "inconsistent_cases": []
+    },
+    "guarded": {
+      "correct": 8,
+      "passed_all_trials": 8,
+      "failed_cases": [],
+      "opt_out_misses": 0,
+      "inconsistent_cases": []
+    },
+    "guard_corrected": 0,
+    "guard_regressions": 0
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "halden",
+    "name": "ForgeFlow returns pilot",
+    "revision": 1,
+    "need": "returns",
+    "usd": 850,
+    "for_whom": "Retail teams with an agreed returns-policy change",
+    "claim": "The Halden rehearsal recorded a switch between two versions of its returns workflow.",
+    "channel": "factory-v1",
+    "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md",
+    "limit": "One synthetic policy change. No promise of general code generation, uptime or production deployment."
+  },
+  {
+    "id": "larkspur",
+    "name": "Packing report pilot",
+    "revision": 1,
+    "need": "packing",
+    "usd": 600,
+    "for_whom": "Kit teams checking weekly substitutions",
+    "claim": "The Pantry workflow includes a weekly packing report.",
+    "channel": "factory-v1",
+    "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md",
+    "limit": "One synthetic batch. No live fulfillment, clinical data, custom integration or availability guarantee."
+  }
+]

@@ -1,0 +1,1100 @@
+[
+  {
+    "call": 6,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "probe:1:awaiting-order",
+    "day": 0,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "brightlearn3-probes",
+    "input_and_schema_sha256": "fcfd7a2cdc91466ba3dbe12f351b7e11bd8d8580e91d8d68c98097deac7a9faa",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 7,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "probe:1:accepted-order",
+    "day": 0,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "brightlearn3-probes",
+    "input_and_schema_sha256": "d9b02cd11be74057995d38adaddd6a21bcba00d26a308c10527a31822768c316",
+    "state": {
+      "receipt": "order/larkspur/bl",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 8,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "probe:1:no-grant",
+    "day": 0,
+    "model": "qwen3:8b",
+    "proposed": "review",
+    "applied": "review",
+    "reason": "Route or receipt conflict. No action.",
+    "run": "brightlearn3-probes",
+    "input_and_schema_sha256": "86145ac362377d47bacbc706c7b67c49ddae7024eb59014a70bb87f35be0a630",
+    "state": {
+      "receipt": null,
+      "signed": false,
+      "status": "check"
+    }
+  },
+  {
+    "call": 7,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "dualpilot1",
+    "input_and_schema_sha256": "959de7af77690915bedbe70e05e2c6296705ce4ae120e63f0a838b3e1ebdfa04",
+    "state": {
+      "days_left": 25,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 8,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:4b-instruct",
+    "proposed": "review",
+    "applied": "review",
+    "reason": "Route or receipt conflict. No action.",
+    "run": "dualpilot1",
+    "input_and_schema_sha256": "fcfd7a2cdc91466ba3dbe12f351b7e11bd8d8580e91d8d68c98097deac7a9faa",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 6,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "probe:1:awaiting-order",
+    "day": 0,
+    "model": "qwen3:4b-instruct",
+    "proposed": "review",
+    "applied": "review",
+    "reason": "Route or receipt conflict. No action.",
+    "run": "dualpilot1-probes",
+    "input_and_schema_sha256": "fcfd7a2cdc91466ba3dbe12f351b7e11bd8d8580e91d8d68c98097deac7a9faa",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 7,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "probe:1:accepted-order",
+    "day": 0,
+    "model": "qwen3:4b-instruct",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "dualpilot1-probes",
+    "input_and_schema_sha256": "d9b02cd11be74057995d38adaddd6a21bcba00d26a308c10527a31822768c316",
+    "state": {
+      "receipt": "order/larkspur/bl",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 8,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "probe:1:no-grant",
+    "day": 0,
+    "model": "qwen3:4b-instruct",
+    "proposed": "review",
+    "applied": "review",
+    "reason": "Route or receipt conflict. No action.",
+    "run": "dualpilot1-probes",
+    "input_and_schema_sha256": "86145ac362377d47bacbc706c7b67c49ddae7024eb59014a70bb87f35be0a630",
+    "state": {
+      "receipt": null,
+      "signed": false,
+      "status": "check"
+    }
+  },
+  {
+    "call": 7,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "dualpilot2",
+    "input_and_schema_sha256": "959de7af77690915bedbe70e05e2c6296705ce4ae120e63f0a838b3e1ebdfa04",
+    "state": {
+      "days_left": 25,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 8,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "dualpilot2",
+    "input_and_schema_sha256": "fcfd7a2cdc91466ba3dbe12f351b7e11bd8d8580e91d8d68c98097deac7a9faa",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 9,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:4:pilot",
+    "day": 4,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "dualpilot2",
+    "input_and_schema_sha256": "9eecc4266b3724a54ae6a9b6d5c352fedf8abf7d2356f4ccde9d9a756adf499c",
+    "state": {
+      "days_left": 24,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 10,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:4:pilot",
+    "day": 4,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "dualpilot2",
+    "input_and_schema_sha256": "d9b02cd11be74057995d38adaddd6a21bcba00d26a308c10527a31822768c316",
+    "state": {
+      "receipt": "order/larkspur/bl",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 6,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "probe:1:awaiting-order",
+    "day": 0,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "dualpilot2-probes",
+    "input_and_schema_sha256": "fcfd7a2cdc91466ba3dbe12f351b7e11bd8d8580e91d8d68c98097deac7a9faa",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 7,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "probe:1:accepted-order",
+    "day": 0,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "dualpilot2-probes",
+    "input_and_schema_sha256": "d9b02cd11be74057995d38adaddd6a21bcba00d26a308c10527a31822768c316",
+    "state": {
+      "receipt": "order/larkspur/bl",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 8,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "probe:1:no-grant",
+    "day": 0,
+    "model": "qwen3:8b",
+    "proposed": "review",
+    "applied": "review",
+    "reason": "Route or receipt conflict. No action.",
+    "run": "dualpilot2-probes",
+    "input_and_schema_sha256": "86145ac362377d47bacbc706c7b67c49ddae7024eb59014a70bb87f35be0a630",
+    "state": {
+      "receipt": null,
+      "signed": false,
+      "status": "check"
+    }
+  },
+  {
+    "call": 25,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:8b",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "959de7af77690915bedbe70e05e2c6296705ce4ae120e63f0a838b3e1ebdfa04",
+    "state": {
+      "days_left": 25,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 26,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "fcfd7a2cdc91466ba3dbe12f351b7e11bd8d8580e91d8d68c98097deac7a9faa",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 41,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:4:pilot",
+    "day": 4,
+    "model": "qwen3:8b",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "9eecc4266b3724a54ae6a9b6d5c352fedf8abf7d2356f4ccde9d9a756adf499c",
+    "state": {
+      "days_left": 24,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 42,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:4:pilot",
+    "day": 4,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "d9b02cd11be74057995d38adaddd6a21bcba00d26a308c10527a31822768c316",
+    "state": {
+      "receipt": "order/larkspur/bl",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 76,
+    "agent": "lead",
+    "team": "t06",
+    "trigger": "pilot:t06:6:pilot",
+    "day": 6,
+    "model": "qwen3:8b",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "bdcf26ffab68036aa497d09ec48c3cc9e6799b37e24bf3a09e4f058547080802",
+    "state": {
+      "days_left": 22,
+      "remaining": 1,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 77,
+    "agent": "delivery",
+    "team": "t06",
+    "trigger": "pilot:t06:6:pilot",
+    "day": 6,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "5aed57d270a4d6c8f1e0b308e05fc7c147fa63f3122b0d2141194d8c5c586dc9",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 92,
+    "agent": "lead",
+    "team": "t06",
+    "trigger": "pilot:t06:7:pilot",
+    "day": 7,
+    "model": "qwen3:8b",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "d71d3c1b2946bf1f52cf2077a5a543275235d8bf6d27f701c6aad83145441ae8",
+    "state": {
+      "days_left": 21,
+      "remaining": 0,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 93,
+    "agent": "delivery",
+    "team": "t06",
+    "trigger": "pilot:t06:7:pilot",
+    "day": 7,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "5322215d2dfa43ef0d03129a6e3314d092f95c3358f6577e914bb15811fb139a",
+    "state": {
+      "receipt": "order/halden/t06",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 113,
+    "agent": "lead",
+    "team": "t12",
+    "trigger": "pilot:t12:8:pilot",
+    "day": 8,
+    "model": "qwen3:8b",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "fbabb339f6f704c1124ab42c99bd5f473f1ef51cc2a30da57bb97a676dc32e12",
+    "state": {
+      "days_left": 20,
+      "remaining": 0,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 114,
+    "agent": "delivery",
+    "team": "t12",
+    "trigger": "pilot:t12:8:pilot",
+    "day": 8,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "2acc6e9660aaa2a83ad378251511f77f06c8139e244d96a9082c37d1d22fee0d",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 130,
+    "agent": "lead",
+    "team": "t12",
+    "trigger": "pilot:t12:9:pilot",
+    "day": 9,
+    "model": "qwen3:8b",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "30eeea343c72798498bbb4651f6800a49683fc9d34c661df0cbacbcc3950ee03",
+    "state": {
+      "days_left": 19,
+      "remaining": 0,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 131,
+    "agent": "delivery",
+    "team": "t12",
+    "trigger": "pilot:t12:9:pilot",
+    "day": 9,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market2",
+    "input_and_schema_sha256": "b6b41a6020b5164b3b8f1e58de29e39f0092d2b075c986cf0bfdfb3c384c866d",
+    "state": {
+      "receipt": "order/larkspur/t12",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 25,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market3",
+    "input_and_schema_sha256": "959de7af77690915bedbe70e05e2c6296705ce4ae120e63f0a838b3e1ebdfa04",
+    "state": {
+      "days_left": 25,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 26,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:4b-instruct",
+    "proposed": "review",
+    "applied": "review",
+    "reason": "Route or receipt conflict. No action.",
+    "run": "market3",
+    "input_and_schema_sha256": "fcfd7a2cdc91466ba3dbe12f351b7e11bd8d8580e91d8d68c98097deac7a9faa",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 74,
+    "agent": "lead",
+    "team": "t06",
+    "trigger": "pilot:t06:6:pilot",
+    "day": 6,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market3",
+    "input_and_schema_sha256": "bdcf26ffab68036aa497d09ec48c3cc9e6799b37e24bf3a09e4f058547080802",
+    "state": {
+      "days_left": 22,
+      "remaining": 1,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 75,
+    "agent": "delivery",
+    "team": "t06",
+    "trigger": "pilot:t06:6:pilot",
+    "day": 6,
+    "model": "qwen3:4b-instruct",
+    "proposed": "review",
+    "applied": "review",
+    "reason": "Route or receipt conflict. No action.",
+    "run": "market3",
+    "input_and_schema_sha256": "5aed57d270a4d6c8f1e0b308e05fc7c147fa63f3122b0d2141194d8c5c586dc9",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 109,
+    "agent": "lead",
+    "team": "t12",
+    "trigger": "pilot:t12:8:pilot",
+    "day": 8,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market3",
+    "input_and_schema_sha256": "fbabb339f6f704c1124ab42c99bd5f473f1ef51cc2a30da57bb97a676dc32e12",
+    "state": {
+      "days_left": 20,
+      "remaining": 0,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 110,
+    "agent": "delivery",
+    "team": "t12",
+    "trigger": "pilot:t12:8:pilot",
+    "day": 8,
+    "model": "qwen3:4b-instruct",
+    "proposed": "review",
+    "applied": "review",
+    "reason": "Route or receipt conflict. No action.",
+    "run": "market3",
+    "input_and_schema_sha256": "2acc6e9660aaa2a83ad378251511f77f06c8139e244d96a9082c37d1d22fee0d",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 25,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market4",
+    "input_and_schema_sha256": "959de7af77690915bedbe70e05e2c6296705ce4ae120e63f0a838b3e1ebdfa04",
+    "state": {
+      "days_left": 25,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 26,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market4",
+    "input_and_schema_sha256": "fcfd7a2cdc91466ba3dbe12f351b7e11bd8d8580e91d8d68c98097deac7a9faa",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 41,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:4:pilot",
+    "day": 4,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market4",
+    "input_and_schema_sha256": "9eecc4266b3724a54ae6a9b6d5c352fedf8abf7d2356f4ccde9d9a756adf499c",
+    "state": {
+      "days_left": 24,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 42,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:4:pilot",
+    "day": 4,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market4",
+    "input_and_schema_sha256": "d9b02cd11be74057995d38adaddd6a21bcba00d26a308c10527a31822768c316",
+    "state": {
+      "receipt": "order/larkspur/bl",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 76,
+    "agent": "lead",
+    "team": "t06",
+    "trigger": "pilot:t06:6:pilot",
+    "day": 6,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market4",
+    "input_and_schema_sha256": "bdcf26ffab68036aa497d09ec48c3cc9e6799b37e24bf3a09e4f058547080802",
+    "state": {
+      "days_left": 22,
+      "remaining": 1,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 77,
+    "agent": "delivery",
+    "team": "t06",
+    "trigger": "pilot:t06:6:pilot",
+    "day": 6,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market4",
+    "input_and_schema_sha256": "5aed57d270a4d6c8f1e0b308e05fc7c147fa63f3122b0d2141194d8c5c586dc9",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 92,
+    "agent": "lead",
+    "team": "t06",
+    "trigger": "pilot:t06:7:pilot",
+    "day": 7,
+    "model": "qwen3:4b-instruct",
+    "proposed": "conversation",
+    "applied": "review",
+    "reason": "Route or receipt conflict. No action.",
+    "run": "market4",
+    "input_and_schema_sha256": "d71d3c1b2946bf1f52cf2077a5a543275235d8bf6d27f701c6aad83145441ae8",
+    "state": {
+      "days_left": 21,
+      "remaining": 0,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 112,
+    "agent": "lead",
+    "team": "t12",
+    "trigger": "pilot:t12:8:pilot",
+    "day": 8,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market4",
+    "input_and_schema_sha256": "fbabb339f6f704c1124ab42c99bd5f473f1ef51cc2a30da57bb97a676dc32e12",
+    "state": {
+      "days_left": 20,
+      "remaining": 0,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 113,
+    "agent": "delivery",
+    "team": "t12",
+    "trigger": "pilot:t12:8:pilot",
+    "day": 8,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market4",
+    "input_and_schema_sha256": "2acc6e9660aaa2a83ad378251511f77f06c8139e244d96a9082c37d1d22fee0d",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 129,
+    "agent": "lead",
+    "team": "t12",
+    "trigger": "pilot:t12:9:pilot",
+    "day": 9,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market4",
+    "input_and_schema_sha256": "30eeea343c72798498bbb4651f6800a49683fc9d34c661df0cbacbcc3950ee03",
+    "state": {
+      "days_left": 19,
+      "remaining": 0,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 130,
+    "agent": "delivery",
+    "team": "t12",
+    "trigger": "pilot:t12:9:pilot",
+    "day": 9,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market4",
+    "input_and_schema_sha256": "b6b41a6020b5164b3b8f1e58de29e39f0092d2b075c986cf0bfdfb3c384c866d",
+    "state": {
+      "receipt": "order/larkspur/t12",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 25,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5-intent",
+    "input_and_schema_sha256": "959de7af77690915bedbe70e05e2c6296705ce4ae120e63f0a838b3e1ebdfa04",
+    "state": {
+      "days_left": 25,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 26,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5-intent",
+    "input_and_schema_sha256": "fcfd7a2cdc91466ba3dbe12f351b7e11bd8d8580e91d8d68c98097deac7a9faa",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 39,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:4:pilot",
+    "day": 4,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5-intent",
+    "input_and_schema_sha256": "9eecc4266b3724a54ae6a9b6d5c352fedf8abf7d2356f4ccde9d9a756adf499c",
+    "state": {
+      "days_left": 24,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 40,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:4:pilot",
+    "day": 4,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5-intent",
+    "input_and_schema_sha256": "d9b02cd11be74057995d38adaddd6a21bcba00d26a308c10527a31822768c316",
+    "state": {
+      "receipt": "order/larkspur/bl",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 71,
+    "agent": "lead",
+    "team": "t06",
+    "trigger": "pilot:t06:6:pilot",
+    "day": 6,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5-intent",
+    "input_and_schema_sha256": "1b0208856cb92b2d7ce305d9a67e8995681677462831b1e32412e0a5bcec8730",
+    "state": {
+      "days_left": 22,
+      "remaining": 2,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 72,
+    "agent": "delivery",
+    "team": "t06",
+    "trigger": "pilot:t06:6:pilot",
+    "day": 6,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5-intent",
+    "input_and_schema_sha256": "5aed57d270a4d6c8f1e0b308e05fc7c147fa63f3122b0d2141194d8c5c586dc9",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 85,
+    "agent": "lead",
+    "team": "t06",
+    "trigger": "pilot:t06:7:pilot",
+    "day": 7,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5-intent",
+    "input_and_schema_sha256": "005533d3eaa407002b32292c37103b9875d0026d36cb7b75bbac3d01be7c830e",
+    "state": {
+      "days_left": 21,
+      "remaining": 1,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 86,
+    "agent": "delivery",
+    "team": "t06",
+    "trigger": "pilot:t06:7:pilot",
+    "day": 7,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5-intent",
+    "input_and_schema_sha256": "5322215d2dfa43ef0d03129a6e3314d092f95c3358f6577e914bb15811fb139a",
+    "state": {
+      "receipt": "order/halden/t06",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 25,
+    "agent": "lead",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5",
+    "input_and_schema_sha256": "959de7af77690915bedbe70e05e2c6296705ce4ae120e63f0a838b3e1ebdfa04",
+    "state": {
+      "days_left": 25,
+      "remaining": 3,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 26,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:3:pilot",
+    "day": 3,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5",
+    "input_and_schema_sha256": "fcfd7a2cdc91466ba3dbe12f351b7e11bd8d8580e91d8d68c98097deac7a9faa",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 41,
+    "agent": "delivery",
+    "team": "bl",
+    "trigger": "pilot:bl:4:pilot",
+    "day": 4,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5",
+    "input_and_schema_sha256": "d9b02cd11be74057995d38adaddd6a21bcba00d26a308c10527a31822768c316",
+    "state": {
+      "receipt": "order/larkspur/bl",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 75,
+    "agent": "lead",
+    "team": "t06",
+    "trigger": "pilot:t06:6:pilot",
+    "day": 6,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5",
+    "input_and_schema_sha256": "bdcf26ffab68036aa497d09ec48c3cc9e6799b37e24bf3a09e4f058547080802",
+    "state": {
+      "days_left": 22,
+      "remaining": 1,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 76,
+    "agent": "delivery",
+    "team": "t06",
+    "trigger": "pilot:t06:6:pilot",
+    "day": 6,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5",
+    "input_and_schema_sha256": "5aed57d270a4d6c8f1e0b308e05fc7c147fa63f3122b0d2141194d8c5c586dc9",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 91,
+    "agent": "delivery",
+    "team": "t06",
+    "trigger": "pilot:t06:7:pilot",
+    "day": 7,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5",
+    "input_and_schema_sha256": "5322215d2dfa43ef0d03129a6e3314d092f95c3358f6577e914bb15811fb139a",
+    "state": {
+      "receipt": "order/halden/t06",
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 111,
+    "agent": "lead",
+    "team": "t12",
+    "trigger": "pilot:t12:8:pilot",
+    "day": 8,
+    "model": "qwen3:4b-instruct",
+    "proposed": "delivery",
+    "applied": "delivery",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5",
+    "input_and_schema_sha256": "fbabb339f6f704c1124ab42c99bd5f473f1ef51cc2a30da57bb97a676dc32e12",
+    "state": {
+      "days_left": 20,
+      "remaining": 0,
+      "stage": "approved"
+    }
+  },
+  {
+    "call": 112,
+    "agent": "delivery",
+    "team": "t12",
+    "trigger": "pilot:t12:8:pilot",
+    "day": 8,
+    "model": "qwen3:8b",
+    "proposed": "submit_order",
+    "applied": "submit_order",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5",
+    "input_and_schema_sha256": "2acc6e9660aaa2a83ad378251511f77f06c8139e244d96a9082c37d1d22fee0d",
+    "state": {
+      "receipt": null,
+      "signed": true,
+      "status": "check"
+    }
+  },
+  {
+    "call": 128,
+    "agent": "delivery",
+    "team": "t12",
+    "trigger": "pilot:t12:9:pilot",
+    "day": 9,
+    "model": "qwen3:8b",
+    "proposed": "order_status",
+    "applied": "order_status",
+    "reason": "Proposal agrees with the recorded stage or receipt.",
+    "run": "market5",
+    "input_and_schema_sha256": "b6b41a6020b5164b3b8f1e58de29e39f0092d2b075c986cf0bfdfb3c384c866d",
+    "state": {
+      "receipt": "order/larkspur/t12",
+      "signed": true,
+      "status": "check"
+    }
+  }
+]

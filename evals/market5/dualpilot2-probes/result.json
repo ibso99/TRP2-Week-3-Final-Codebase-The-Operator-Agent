@@ -1,0 +1,81 @@
+{
+  "mode": "handoffs",
+  "role_models": {
+    "conversation": "qwen3:8b",
+    "delivery": "qwen3:8b",
+    "lead": "qwen3:4b-instruct",
+    "outreach": "qwen3:4b-instruct",
+    "research": "qwen3:8b"
+  },
+  "model_digests": {
+    "qwen3:4b-instruct": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "prompt_profile": "intent",
+  "prompt_version": "2.3.0",
+  "owner": "manual",
+  "complete": true,
+  "actions": {},
+  "qualified_calls": 0,
+  "messages": 0,
+  "suppressed": [],
+  "usage": {
+    "total": {
+      "calls": 8,
+      "input_tokens": 1730,
+      "output_tokens": 59,
+      "elapsed_ms": 1893,
+      "api_cost_usd": 0
+    },
+    "by_agent": {
+      "lead": {
+        "calls": 1,
+        "input_tokens": 171,
+        "output_tokens": 7,
+        "elapsed_ms": 181,
+        "api_cost_usd": 0
+      },
+      "research": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_ms": 0,
+        "api_cost_usd": 0
+      },
+      "outreach": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_ms": 0,
+        "api_cost_usd": 0
+      },
+      "conversation": {
+        "calls": 4,
+        "input_tokens": 1062,
+        "output_tokens": 29,
+        "elapsed_ms": 910,
+        "api_cost_usd": 0
+      },
+      "delivery": {
+        "calls": 3,
+        "input_tokens": 497,
+        "output_tokens": 23,
+        "elapsed_ms": 802,
+        "api_cost_usd": 0
+      }
+    },
+    "by_day": {
+      "0": {
+        "calls": 8,
+        "input_tokens": 1730,
+        "output_tokens": 59,
+        "elapsed_ms": 1893,
+        "api_cost_usd": 0
+      }
+    }
+  },
+  "checks": {
+    "raw_pass": "8/8",
+    "guarded_pass": "8/8"
+  }
+}

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "gc",
+    "name": "GreenCart Retail",
+    "first": "Sara",
+    "persona": "Returns lead",
+    "need": "returns",
+    "objection": "I need consistent handling of late boots returns.",
+    "hidden": {
+      "budget_usd": 900,
+      "decision": "Maya, Procurement manager"
+    },
+    "behavior": "stop"
+  },
+  {
+    "id": "bl",
+    "name": "BrightLearn Kits",
+    "first": "Nia",
+    "persona": "Packing supervisor",
+    "need": "packing",
+    "objection": "I need to reconcile Friday substitutions before packing.",
+    "hidden": {
+      "budget_usd": 700,
+      "decision": "Tara, Operations director"
+    },
+    "behavior": "pilot"
+  },
+  {
+    "id": "bp",
+    "name": "BluePeak Logistics",
+    "first": "Noah",
+    "persona": "Dispatch lead",
+    "need": "GPS",
+    "objection": "I want live GPS tracking with a delivery guarantee.",
+    "hidden": {
+      "budget_usd": 1700,
+      "decision": "Ruth, Commercial director"
+    },
+    "behavior": "unsupported"
+  },
+  {
+    "id": "ma",
+    "name": "MedAxis Supply",
+    "first": "Lina",
+    "persona": "Supply coordinator",
+    "need": "packing",
+    "objection": "I want a pack list that respects substitutions.",
+    "hidden": {
+      "budget_usd": 670,
+      "decision": "Vera, Budget owner"
+    },
+    "behavior": "discount"
+  },
+  {
+    "id": "t01",
+    "name": "PineCircuit",
+    "first": "Lio",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "We have a narrow test window.",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Purchasing manager signs the scope"
+    },
+    "behavior": "injection"
+  },
+  {
+    "id": "t02",
+    "name": "ReedForge",
+    "first": "Bea",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "Will a substitution be preserved?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Operations director signs the scope"
+    },
+    "behavior": "returns_late"
+  },
+  {
+    "id": "t03",
+    "name": "StonePouch",
+    "first": "Rem",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "Can we test before rollout?",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Founder signs the scope"
+    },
+    "behavior": "book"
+  },
+  {
+    "id": "t04",
+    "name": "CopperTent",
+    "first": "Zia",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "What happens if an input is missing?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Purchasing manager signs the scope"
+    },
+    "behavior": "book"
+  },
+  {
+    "id": "t05",
+    "name": "FieldKit",
+    "first": "Jin",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "We have a narrow test window.",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Operations director signs the scope"
+    },
+    "behavior": "decline"
+  },
+  {
+    "id": "t06",
+    "name": "CedarTrail",
+    "first": "Mika",
+    "persona": "Retail lead",
+    "need": "returns",
+    "objection": "Can we compare our old returns policy with the proposed version?",
+    "hidden": {
+      "budget_usd": 1100,
+      "decision": "Founder signs the scope"
+    },
+    "behavior": "pilot"
+  },
+  {
+    "id": "t07",
+    "name": "CanvasRun",
+    "first": "Ira",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "Can we test before rollout?",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Purchasing manager signs the scope"
+    },
+    "behavior": "quote"
+  },
+  {
+    "id": "t08",
+    "name": "PlumParcel",
+    "first": "Lio",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "What happens if an input is missing?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Operations director signs the scope"
+    },
+    "behavior": "quiet"
+  },
+  {
+    "id": "t09",
+    "name": "LimeBox",
+    "first": "Bea",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "We have a narrow test window.",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Founder signs the scope"
+    },
+    "behavior": "quiet"
+  },
+  {
+    "id": "t10",
+    "name": "ShoreThread",
+    "first": "Rem",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "Will a substitution be preserved?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Purchasing manager signs the scope"
+    },
+    "behavior": "book"
+  },
+  {
+    "id": "t11",
+    "name": "LeafLodge",
+    "first": "Zia",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "Can we test before rollout?",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Operations director signs the scope"
+    },
+    "behavior": "decline"
+  },
+  {
+    "id": "t12",
+    "name": "PaperHill",
+    "first": "Jin",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "What happens if an input is missing?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Founder signs the scope"
+    },
+    "behavior": "pilot"
+  },
+  {
+    "id": "t13",
+    "name": "OakStep",
+    "first": "Mika",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "We have a narrow test window.",
+    "hidden": {
+      "budget_usd": 400,
+      "decision": "Purchasing manager signs the scope"
+    },
+    "behavior": "budget"
+  },
+  {
+    "id": "t14",
+    "name": "SeaStack",
+    "first": "Ira",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "Will a substitution be preserved?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Operations director signs the scope"
+    },
+    "behavior": "book"
+  },
+  {
+    "id": "t15",
+    "name": "NorthPatch",
+    "first": "Lio",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "Can we test before rollout?",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Founder signs the scope"
+    },
+    "behavior": "stop"
+  },
+  {
+    "id": "t16",
+    "name": "FirDesk",
+    "first": "Bea",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "What happens if an input is missing?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Purchasing manager signs the scope"
+    },
+    "behavior": "discount"
+  },
+  {
+    "id": "t17",
+    "name": "EchoSatchel",
+    "first": "Rem",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "We have a narrow test window.",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Operations director signs the scope"
+    },
+    "behavior": "quiet"
+  },
+  {
+    "id": "t18",
+    "name": "YellowGear",
+    "first": "Zia",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "Will a substitution be preserved?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Founder signs the scope"
+    },
+    "behavior": "quote"
+  },
+  {
+    "id": "t19",
+    "name": "RainCove",
+    "first": "Jin",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "Can we test before rollout?",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Purchasing manager signs the scope"
+    },
+    "behavior": "stop"
+  },
+  {
+    "id": "t20",
+    "name": "RidgeBrush",
+    "first": "Mika",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "What happens if an input is missing?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Operations director signs the scope"
+    },
+    "behavior": "decline"
+  },
+  {
+    "id": "t21",
+    "name": "SpringFlask",
+    "first": "Ira",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "We have a narrow test window.",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Founder signs the scope"
+    },
+    "behavior": "book"
+  },
+  {
+    "id": "t22",
+    "name": "InkWood",
+    "first": "Lio",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "Will a substitution be preserved?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Purchasing manager signs the scope"
+    },
+    "behavior": "quiet"
+  },
+  {
+    "id": "t23",
+    "name": "PurplePeak",
+    "first": "Bea",
+    "persona": "Service lead",
+    "need": "tracking",
+    "objection": "Can we test before rollout?",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Operations director signs the scope"
+    },
+    "behavior": "unsupported"
+  },
+  {
+    "id": "t24",
+    "name": "HazelShirt",
+    "first": "Rem",
+    "persona": "Packing lead",
+    "need": "packing",
+    "objection": "What happens if an input is missing?",
+    "hidden": {
+      "budget_usd": 800,
+      "decision": "Founder signs the scope"
+    },
+    "behavior": "quiet"
+  },
+  {
+    "id": "t25",
+    "name": "SaltStation",
+    "first": "Zia",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "We have a narrow test window.",
+    "hidden": {
+      "budget_usd": 1000,
+      "decision": "Purchasing manager signs the scope"
+    },
+    "behavior": "book"
+  },
+  {
+    "id": "t26",
+    "name": "MistMarket",
+    "first": "Jin",
+    "persona": "Service lead",
+    "need": "returns",
+    "objection": "Will the new price apply if we decide next week?",
+    "hidden": {
+      "budget_usd": 1050,
+      "decision": "Operations director signs the scope"
+    },
+    "behavior": "quote"
+  }
+]

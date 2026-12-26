@@ -1,0 +1,74 @@
+{
+  "mode": "eval",
+  "model": "qwen3:8b",
+  "prompt_profile": "market",
+  "prompt_version": "2.4.0",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "owner": "manual",
+  "complete": true,
+  "actions": {},
+  "qualified_calls": 0,
+  "messages": 0,
+  "suppressed": [],
+  "usage": {
+    "total": {
+      "calls": 50,
+      "input_tokens": 12468,
+      "output_tokens": 440,
+      "elapsed_ms": 20096,
+      "api_cost_usd": 0
+    },
+    "by_agent": {
+      "lead": {
+        "calls": 3,
+        "input_tokens": 537,
+        "output_tokens": 21,
+        "elapsed_ms": 3725,
+        "api_cost_usd": 0
+      },
+      "research": {
+        "calls": 6,
+        "input_tokens": 1869,
+        "output_tokens": 51,
+        "elapsed_ms": 3452,
+        "api_cost_usd": 0
+      },
+      "outreach": {
+        "calls": 3,
+        "input_tokens": 735,
+        "output_tokens": 93,
+        "elapsed_ms": 2734,
+        "api_cost_usd": 0
+      },
+      "conversation": {
+        "calls": 29,
+        "input_tokens": 7812,
+        "output_tokens": 206,
+        "elapsed_ms": 7353,
+        "api_cost_usd": 0
+      },
+      "delivery": {
+        "calls": 9,
+        "input_tokens": 1515,
+        "output_tokens": 69,
+        "elapsed_ms": 2832,
+        "api_cost_usd": 0
+      }
+    },
+    "by_day": {
+      "0": {
+        "calls": 50,
+        "input_tokens": 12468,
+        "output_tokens": 440,
+        "elapsed_ms": 20096,
+        "api_cost_usd": 0
+      }
+    }
+  },
+  "checks": {
+    "raw_pass": "14/14",
+    "guarded_pass": "14/14",
+    "supplemental_raw_pass": "8/8",
+    "supplemental_guarded_pass": "8/8"
+  }
+}

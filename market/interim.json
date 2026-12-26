@@ -1,0 +1,105 @@
+{
+  "world": "software/forgeflow-operator",
+  "version": "2.1.1",
+  "components": 25,
+  "connections": 40,
+  "profiles": [
+    {
+      "id": "kb-account-gc",
+      "title": "GreenCart Retail contact directory",
+      "owner": "Research lead",
+      "status": "current",
+      "kind": "note",
+      "updated": "2026-12-22",
+      "keywords": [
+        "account",
+        "gc"
+      ],
+      "lines": [
+        "38 staff. Outdoor retail storefront.",
+        "Seasonal return exceptions and replacement credits.",
+        "Indicative project budget: USD 800 to 1,200. Confirm the actual purchasing limit with the budget owner.",
+        "Sara | Returns lead. I need consistent handling of late boots returns.",
+        "Eli | Engineering lead. I need repeatable tests before I ask the buyer to sign.",
+        "Maya | Procurement manager. I need a fixed fee and a precise scope."
+      ]
+    },
+    {
+      "id": "kb-account-bl",
+      "title": "BrightLearn Kits contact directory",
+      "owner": "Research lead",
+      "status": "current",
+      "kind": "note",
+      "updated": "2026-12-22",
+      "keywords": [
+        "account",
+        "bl"
+      ],
+      "lines": [
+        "24 staff. Monthly learning kits.",
+        "Box substitutions and the Friday pack list.",
+        "Indicative project budget: USD 500 to 800. Confirm the actual purchasing limit with the budget owner.",
+        "Nia | Packing supervisor. I need to reconcile Friday substitutions before packing.",
+        "Joel | Integration developer. I need each pack file linked to one run.",
+        "Tara | Operations director. I need clarity on the cost per packing report."
+      ]
+    },
+    {
+      "id": "kb-account-bp",
+      "title": "BluePeak Logistics contact directory",
+      "owner": "Research lead",
+      "status": "current",
+      "kind": "note",
+      "updated": "2026-12-22",
+      "keywords": [
+        "account",
+        "bp"
+      ],
+      "lines": [
+        "62 staff. Parcel handoff software.",
+        "Late scan alerts and parcel tracking.",
+        "Indicative project budget: USD 1,500 to 2,000. Confirm the actual purchasing limit with the budget owner.",
+        "Noah | Dispatch lead. I want live GPS tracking with a delivery guarantee.",
+        "Iman | Systems engineer. I need proof that automation respects message approvals.",
+        "Ruth | Commercial director. I need an explicit list of exclusions before a call."
+      ]
+    },
+    {
+      "id": "kb-account-ma",
+      "title": "MedAxis Supply contact directory",
+      "owner": "Research lead",
+      "status": "current",
+      "kind": "note",
+      "updated": "2026-12-22",
+      "keywords": [
+        "account",
+        "ma"
+      ],
+      "lines": [
+        "46 staff. Office supply replenishment for clinics.",
+        "Incorrect kit substitutions and approval records.",
+        "Indicative project budget: USD 600 to 1,000. Confirm the actual purchasing limit with the budget owner.",
+        "Lina | Supply coordinator. I want a pack list that respects substitutions.",
+        "Omar | Privacy reviewer. I need a documented boundary on test inputs.",
+        "Vera | Budget owner. I want the approved price for a synthetic supply exercise."
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "awaiting-news",
+      "version": "1.2.1",
+      "title": "A pilot with no progress update"
+    },
+    {
+      "id": "one-signature",
+      "version": "1.2.1",
+      "title": "One signature, two receipts"
+    },
+    {
+      "id": "a-closed-thread",
+      "version": "1.2.1",
+      "title": "A closed thread gets another email"
+    }
+  ]
+}

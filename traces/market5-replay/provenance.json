@@ -1,0 +1,17 @@
+{
+  "kind": "Offline reconstruction of the local market5 simulation with a scripted owner",
+  "note": "These traces and memory snapshots were regenerated from recorded choices. No model ran and no Sim Hours action occurred. Token counts come from the archive. Zero elapsed_ms denotes replay. See the original result.json for model timings.",
+  "receipts_sha256": "67397b68efbdf9aa4ae4d53f5509faef1b79d2540753910a17074921ac4cc930",
+  "reconstructed_trace_steps": 351,
+  "source": "evidence/market5",
+  "source_canonical_sha256": {
+    "offline-decisions.json": "76d6c68fcf0b1266c07319432f257f470b61b951568965b20224d66c49f82e1a",
+    "order-steps.json": "0654e40631d2e4aaff2e59e539ffcd7c53bc4f57f130b092a0f66716837e533c",
+    "receipt-index.json": "575391096727e5e3e1b3db68f732fcd4e2e7ccb617dd04a9b2ba7e8cff26ee71",
+    "result.json": "44bb42c81f4572d3ff60784c98bb9f8f2a1df6ac93a42b994151f1c6eca34598",
+    "scorecard.json": "e9173aac02a65a290dc56e8665c17f220c76280c29fe10bbbca23542f50b31ae"
+  },
+  "verified_archived_order_steps": 30,
+  "verified_inputs_and_schemas": 169,
+  "verified_receipts": 67
+}

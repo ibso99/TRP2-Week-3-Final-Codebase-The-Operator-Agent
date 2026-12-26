@@ -1,0 +1,107 @@
+[
+  {
+    "id": "lead",
+    "version": 1,
+    "handler": "lead",
+    "role": "Lead operator",
+    "instructions": "Read goal, unresolved team stages, pending decisions.",
+    "writes": "Write scope: assign tasks and next steps.",
+    "excludes": "Exclude raw prospect text.",
+    "tools": [
+      "plan"
+    ],
+    "fields": [
+      "goal",
+      "team",
+      "stage",
+      "days_left",
+      "remaining"
+    ],
+    "max_bytes": 520
+  },
+  {
+    "id": "research",
+    "version": 1,
+    "handler": "research",
+    "role": "Research specialist",
+    "instructions": "Read one account, current offers and approved evidence.",
+    "writes": "Write scope: fit assessment and missing facts.",
+    "excludes": "Exclude private notes on other companies.",
+    "tools": [
+      "match"
+    ],
+    "fields": [
+      "team",
+      "need",
+      "decision",
+      "offers"
+    ],
+    "max_bytes": 920
+  },
+  {
+    "id": "outreach",
+    "version": 1,
+    "handler": "outreach",
+    "role": "Outreach specialist",
+    "instructions": "Read one eligible prospect, evidence, consent and template revision.",
+    "writes": "Write scope: draft only.",
+    "excludes": "Exclude orders, payment data and raw credentials.",
+    "tools": [
+      "compose"
+    ],
+    "fields": [
+      "team",
+      "first",
+      "need",
+      "purpose",
+      "claim",
+      "permission",
+      "prior",
+      "commitment"
+    ],
+    "max_bytes": 1300
+  },
+  {
+    "id": "conversation",
+    "version": 1,
+    "handler": "conversation",
+    "role": "Conversation specialist",
+    "instructions": "Read one thread, current terms, contact permissions and availability.",
+    "writes": "Write scope: contact state, proposed response and call request.",
+    "excludes": "Exclude delivery credentials and other threads.",
+    "tools": [
+      "classify"
+    ],
+    "fields": [
+      "team",
+      "reply",
+      "permission",
+      "open",
+      "need"
+    ],
+    "max_bytes": 1200
+  },
+  {
+    "id": "delivery",
+    "version": 1,
+    "handler": "delivery",
+    "role": "Pilot delivery specialist",
+    "instructions": "Read signed scope, product, approval, stable key and receipt.",
+    "writes": "Write scope: order reference and verified progress.",
+    "excludes": "Exclude unrelated sales histories.",
+    "tools": [
+      "submit_order",
+      "order_status"
+    ],
+    "fields": [
+      "team",
+      "signed",
+      "permission",
+      "scope",
+      "product",
+      "receipt",
+      "status"
+    ],
+    "max_bytes": 950
+  }
+]

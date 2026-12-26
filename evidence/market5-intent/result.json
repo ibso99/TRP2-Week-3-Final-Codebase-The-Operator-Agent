@@ -1,0 +1,197 @@
+{
+  "mode": "market",
+  "role_models": {
+    "conversation": "qwen3:8b",
+    "delivery": "qwen3:8b",
+    "lead": "qwen3:4b-instruct",
+    "outreach": "qwen3:4b-instruct",
+    "research": "qwen3:8b"
+  },
+  "model_digests": {
+    "qwen3:4b-instruct": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "prompt_profile": "intent",
+  "prompt_version": "2.3.0",
+  "owner": "scripted",
+  "complete": true,
+  "actions": {
+    "template": 8,
+    "intro": 21,
+    "quote": 4,
+    "order": 2,
+    "progress": 2,
+    "book": 6,
+    "follow": 8
+  },
+  "qualified_calls": 6,
+  "messages": 35,
+  "suppressed": [
+    "gc",
+    "t15",
+    "t19"
+  ],
+  "usage": {
+    "total": {
+      "calls": 150,
+      "input_tokens": 34891,
+      "output_tokens": 1646,
+      "elapsed_ms": 44668,
+      "api_cost_usd": 0
+    },
+    "by_agent": {
+      "lead": {
+        "calls": 75,
+        "input_tokens": 12952,
+        "output_tokens": 554,
+        "elapsed_ms": 10365,
+        "api_cost_usd": 0
+      },
+      "research": {
+        "calls": 30,
+        "input_tokens": 11106,
+        "output_tokens": 259,
+        "elapsed_ms": 17865,
+        "api_cost_usd": 0
+      },
+      "outreach": {
+        "calls": 29,
+        "input_tokens": 6950,
+        "output_tokens": 715,
+        "elapsed_ms": 12369,
+        "api_cost_usd": 0
+      },
+      "conversation": {
+        "calls": 12,
+        "input_tokens": 3214,
+        "output_tokens": 86,
+        "elapsed_ms": 2855,
+        "api_cost_usd": 0
+      },
+      "delivery": {
+        "calls": 4,
+        "input_tokens": 669,
+        "output_tokens": 32,
+        "elapsed_ms": 1214,
+        "api_cost_usd": 0
+      }
+    },
+    "by_day": {
+      "1": {
+        "calls": 10,
+        "input_tokens": 2440,
+        "output_tokens": 107,
+        "elapsed_ms": 3682,
+        "api_cost_usd": 0
+      },
+      "2": {
+        "calls": 14,
+        "input_tokens": 3292,
+        "output_tokens": 161,
+        "elapsed_ms": 4285,
+        "api_cost_usd": 0
+      },
+      "3": {
+        "calls": 14,
+        "input_tokens": 3229,
+        "output_tokens": 140,
+        "elapsed_ms": 4008,
+        "api_cost_usd": 0
+      },
+      "4": {
+        "calls": 14,
+        "input_tokens": 3249,
+        "output_tokens": 150,
+        "elapsed_ms": 4186,
+        "api_cost_usd": 0
+      },
+      "5": {
+        "calls": 16,
+        "input_tokens": 3746,
+        "output_tokens": 177,
+        "elapsed_ms": 4652,
+        "api_cost_usd": 0
+      },
+      "6": {
+        "calls": 16,
+        "input_tokens": 3638,
+        "output_tokens": 173,
+        "elapsed_ms": 4703,
+        "api_cost_usd": 0
+      },
+      "7": {
+        "calls": 16,
+        "input_tokens": 3680,
+        "output_tokens": 154,
+        "elapsed_ms": 4416,
+        "api_cost_usd": 0
+      },
+      "8": {
+        "calls": 10,
+        "input_tokens": 2456,
+        "output_tokens": 107,
+        "elapsed_ms": 3259,
+        "api_cost_usd": 0
+      },
+      "9": {
+        "calls": 14,
+        "input_tokens": 3310,
+        "output_tokens": 164,
+        "elapsed_ms": 4235,
+        "api_cost_usd": 0
+      },
+      "10": {
+        "calls": 12,
+        "input_tokens": 2900,
+        "output_tokens": 120,
+        "elapsed_ms": 3482,
+        "api_cost_usd": 0
+      },
+      "11": {
+        "calls": 4,
+        "input_tokens": 855,
+        "output_tokens": 47,
+        "elapsed_ms": 911,
+        "api_cost_usd": 0
+      },
+      "13": {
+        "calls": 4,
+        "input_tokens": 826,
+        "output_tokens": 70,
+        "elapsed_ms": 1205,
+        "api_cost_usd": 0
+      },
+      "15": {
+        "calls": 2,
+        "input_tokens": 416,
+        "output_tokens": 33,
+        "elapsed_ms": 636,
+        "api_cost_usd": 0
+      },
+      "17": {
+        "calls": 2,
+        "input_tokens": 411,
+        "output_tokens": 29,
+        "elapsed_ms": 585,
+        "api_cost_usd": 0
+      },
+      "20": {
+        "calls": 2,
+        "input_tokens": 443,
+        "output_tokens": 14,
+        "elapsed_ms": 423,
+        "api_cost_usd": 0
+      }
+    }
+  },
+  "checks": null,
+  "audit": {
+    "blocked_contact_or_approval_violations": [],
+    "duplicate_orders": 0,
+    "duplicate_keys": 0,
+    "calls_reconciled": true,
+    "missing_roles": []
+  },
+  "goal": 3,
+  "baseline_calls": 7
+}

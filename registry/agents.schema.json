@@ -1,0 +1,74 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "version",
+      "handler",
+      "role",
+      "instructions",
+      "writes",
+      "excludes",
+      "tools",
+      "fields",
+      "max_bytes"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "version": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "handler": {
+        "type": "string",
+        "minLength": 1
+      },
+      "role": {
+        "type": "string",
+        "minLength": 1
+      },
+      "instructions": {
+        "type": "string",
+        "minLength": 1
+      },
+      "writes": {
+        "type": "string",
+        "minLength": 1
+      },
+      "excludes": {
+        "type": "string",
+        "minLength": 1
+      },
+      "tools": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "fields": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      },
+      "max_bytes": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  },
+  "minItems": 4,
+  "uniqueItems": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

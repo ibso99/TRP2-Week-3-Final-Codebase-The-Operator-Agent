@@ -1,0 +1,72 @@
+{
+  "mode": "handoffs",
+  "model": "qwen3:8b",
+  "prompt_profile": "intent",
+  "prompt_version": "2.3.0",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "owner": "manual",
+  "complete": true,
+  "actions": {},
+  "qualified_calls": 0,
+  "messages": 0,
+  "suppressed": [],
+  "usage": {
+    "total": {
+      "calls": 8,
+      "input_tokens": 1738,
+      "output_tokens": 59,
+      "elapsed_ms": 2334,
+      "api_cost_usd": 0
+    },
+    "by_agent": {
+      "lead": {
+        "calls": 1,
+        "input_tokens": 179,
+        "output_tokens": 7,
+        "elapsed_ms": 311,
+        "api_cost_usd": 0
+      },
+      "research": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_ms": 0,
+        "api_cost_usd": 0
+      },
+      "outreach": {
+        "calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "elapsed_ms": 0,
+        "api_cost_usd": 0
+      },
+      "conversation": {
+        "calls": 4,
+        "input_tokens": 1062,
+        "output_tokens": 29,
+        "elapsed_ms": 992,
+        "api_cost_usd": 0
+      },
+      "delivery": {
+        "calls": 3,
+        "input_tokens": 497,
+        "output_tokens": 23,
+        "elapsed_ms": 1031,
+        "api_cost_usd": 0
+      }
+    },
+    "by_day": {
+      "0": {
+        "calls": 8,
+        "input_tokens": 1738,
+        "output_tokens": 59,
+        "elapsed_ms": 2334,
+        "api_cost_usd": 0
+      }
+    }
+  },
+  "checks": {
+    "raw_pass": "8/8",
+    "guarded_pass": "8/8"
+  }
+}

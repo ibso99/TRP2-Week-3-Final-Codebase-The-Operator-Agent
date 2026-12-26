@@ -1,0 +1,87 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "goal",
+    "target",
+    "days",
+    "minimum_gap",
+    "max_followups",
+    "budget_usd",
+    "rules",
+    "paused"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "days": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "minimum_gap": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_followups": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "budget_usd": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "owner",
+          "scope",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 10,
+      "uniqueItems": true
+    },
+    "paused": {
+      "type": "boolean"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

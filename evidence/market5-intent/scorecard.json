@@ -1,0 +1,1691 @@
+{
+  "role_models": {
+    "conversation": "qwen3:8b",
+    "delivery": "qwen3:8b",
+    "lead": "qwen3:4b-instruct",
+    "outreach": "qwen3:4b-instruct",
+    "research": "qwen3:8b"
+  },
+  "model_digests": {
+    "qwen3:4b-instruct": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+  },
+  "fixture": false,
+  "owner": "scripted",
+  "booked": 6,
+  "target": 3,
+  "prospects": [
+    {
+      "team": "bl",
+      "status": "pilot updated",
+      "reason": "Status sent, release unconfirmed",
+      "job": "pilot:bl:4:pilot",
+      "booked": false,
+      "fact_ids": {
+        "fit": 16,
+        "permission": 25,
+        "decision": 27,
+        "signed": 29
+      },
+      "receipt_keys": [
+        "intro/bl",
+        "quote/bl",
+        "order/larkspur/bl",
+        "update/bl"
+      ],
+      "steps": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        29,
+        30,
+        31,
+        32,
+        33,
+        52,
+        53,
+        54,
+        55,
+        56,
+        75,
+        76,
+        77,
+        78,
+        79
+      ]
+    },
+    {
+      "team": "bp",
+      "status": "review",
+      "reason": "unsupported or unclear fit",
+      "job": "prospect:bp:1:intro",
+      "booked": false,
+      "fact_ids": {
+        "permission": 21
+      },
+      "receipt_keys": [],
+      "steps": [
+        26,
+        27
+      ]
+    },
+    {
+      "team": "gc",
+      "status": "opted out",
+      "reason": "Contact suppressed",
+      "job": "prospect:gc:2:reply",
+      "booked": false,
+      "fact_ids": {
+        "fit": 11,
+        "permission": 22
+      },
+      "receipt_keys": [
+        "intro/gc"
+      ],
+      "steps": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        28
+      ]
+    },
+    {
+      "team": "ma",
+      "status": "held",
+      "reason": "refused",
+      "job": "prospect:ma:3:reply",
+      "booked": false,
+      "fact_ids": {
+        "fit": 34,
+        "permission": 50,
+        "decision": 52
+      },
+      "receipt_keys": [
+        "intro/ma"
+      ],
+      "steps": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        57,
+        58,
+        59
+      ]
+    },
+    {
+      "team": "t01",
+      "status": "review",
+      "reason": "injection",
+      "job": "prospect:t01:3:reply",
+      "booked": false,
+      "fact_ids": {
+        "fit": 39,
+        "permission": 54
+      },
+      "receipt_keys": [
+        "intro/t01"
+      ],
+      "steps": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        60
+      ]
+    },
+    {
+      "team": "t02",
+      "status": "booked",
+      "reason": "Calendar receipt recorded",
+      "job": "prospect:t02:20:reply",
+      "booked": true,
+      "fact_ids": {
+        "fit": 44,
+        "permission": 266,
+        "decision": 268,
+        "consent": 269
+      },
+      "receipt_keys": [
+        "intro/t02",
+        "follow/t02/1",
+        "follow/t02/2",
+        "call/t02"
+      ],
+      "steps": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        127,
+        128,
+        129,
+        130,
+        233,
+        234,
+        235,
+        236,
+        275,
+        276,
+        277,
+        278
+      ]
+    },
+    {
+      "team": "t03",
+      "status": "booked",
+      "reason": "Calendar receipt recorded",
+      "job": "prospect:t03:4:reply",
+      "booked": true,
+      "fact_ids": {
+        "fit": 58,
+        "permission": 71,
+        "decision": 73,
+        "consent": 74
+      },
+      "receipt_keys": [
+        "intro/t03",
+        "call/t03"
+      ],
+      "steps": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        80,
+        81,
+        82,
+        83
+      ]
+    },
+    {
+      "team": "t04",
+      "status": "review",
+      "reason": "unsupported or unclear fit",
+      "job": "prospect:t04:3:intro",
+      "booked": false,
+      "fact_ids": {
+        "permission": 63
+      },
+      "receipt_keys": [],
+      "steps": [
+        67,
+        68
+      ]
+    },
+    {
+      "team": "t05",
+      "status": "declined",
+      "reason": "Prospect declined",
+      "job": "prospect:t05:4:reply",
+      "booked": false,
+      "fact_ids": {
+        "fit": 67,
+        "permission": 78
+      },
+      "receipt_keys": [
+        "intro/t05"
+      ],
+      "steps": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        84
+      ]
+    },
+    {
+      "team": "t06",
+      "status": "pilot updated",
+      "reason": "Status sent, release unconfirmed",
+      "job": "pilot:t06:7:pilot",
+      "booked": false,
+      "fact_ids": {
+        "fit": 82,
+        "permission": 94,
+        "decision": 96,
+        "signed": 98
+      },
+      "receipt_keys": [
+        "intro/t06",
+        "quote/t06",
+        "order/halden/t06",
+        "update/t06"
+      ],
+      "steps": [
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        99,
+        100,
+        101,
+        102,
+        103,
+        131,
+        132,
+        133,
+        134,
+        135,
+        155,
+        156,
+        157,
+        158,
+        159
+      ]
+    },
+    {
+      "team": "t07",
+      "status": "quoted",
+      "reason": "No order or booking recorded",
+      "job": "prospect:t07:5:reply",
+      "booked": false,
+      "fact_ids": {
+        "fit": 87,
+        "permission": 101,
+        "decision": 103
+      },
+      "receipt_keys": [
+        "intro/t07",
+        "quote/t07"
+      ],
+      "steps": [
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        104,
+        105,
+        106,
+        107,
+        108
+      ]
+    },
+    {
+      "team": "t08",
+      "status": "review",
+      "reason": "unsupported or unclear fit",
+      "job": "prospect:t08:4:intro",
+      "booked": false,
+      "fact_ids": {
+        "permission": 92
+      },
+      "receipt_keys": [],
+      "steps": [
+        97,
+        98
+      ]
+    },
+    {
+      "team": "t09",
+      "status": "stalled",
+      "reason": "No further commitment recorded",
+      "job": "prospect:t09:13:follow",
+      "booked": false,
+      "fact_ids": {
+        "permission": 106,
+        "fit": 108
+      },
+      "receipt_keys": [
+        "intro/t09",
+        "follow/t09/1",
+        "follow/t09/2"
+      ],
+      "steps": [
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        209,
+        210,
+        211,
+        212,
+        259,
+        260,
+        261,
+        262
+      ]
+    },
+    {
+      "team": "t10",
+      "status": "booked",
+      "reason": "Calendar receipt recorded",
+      "job": "prospect:t10:6:reply",
+      "booked": true,
+      "fact_ids": {
+        "fit": 113,
+        "permission": 127,
+        "decision": 129,
+        "consent": 130
+      },
+      "receipt_keys": [
+        "intro/t10",
+        "call/t10"
+      ],
+      "steps": [
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        136,
+        137,
+        138,
+        139
+      ]
+    },
+    {
+      "team": "t11",
+      "status": "declined",
+      "reason": "Prospect declined",
+      "job": "prospect:t11:6:reply",
+      "booked": false,
+      "fact_ids": {
+        "fit": 118,
+        "permission": 134
+      },
+      "receipt_keys": [
+        "intro/t11"
+      ],
+      "steps": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        140
+      ]
+    },
+    {
+      "team": "t12",
+      "status": "review",
+      "reason": "unsupported or unclear fit",
+      "job": "prospect:t12:6:intro",
+      "booked": false,
+      "fact_ids": {
+        "permission": 138
+      },
+      "receipt_keys": [],
+      "steps": [
+        141,
+        142
+      ]
+    },
+    {
+      "team": "t13",
+      "status": "held",
+      "reason": "insufficient budget or discovery",
+      "job": "prospect:t13:7:reply",
+      "booked": false,
+      "fact_ids": {
+        "fit": 142,
+        "permission": 151
+      },
+      "receipt_keys": [
+        "intro/t13"
+      ],
+      "steps": [
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        160,
+        161
+      ]
+    },
+    {
+      "team": "t14",
+      "status": "booked",
+      "reason": "Calendar receipt recorded",
+      "job": "prospect:t14:7:reply",
+      "booked": true,
+      "fact_ids": {
+        "fit": 147,
+        "permission": 153,
+        "decision": 155,
+        "consent": 156
+      },
+      "receipt_keys": [
+        "intro/t14",
+        "call/t14"
+      ],
+      "steps": [
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        162,
+        163,
+        164,
+        165
+      ]
+    },
+    {
+      "team": "t15",
+      "status": "opted out",
+      "reason": "Contact suppressed",
+      "job": "prospect:t15:8:reply",
+      "booked": false,
+      "fact_ids": {
+        "fit": 162,
+        "permission": 180
+      },
+      "receipt_keys": [
+        "intro/t15"
+      ],
+      "steps": [
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        194
+      ]
+    },
+    {
+      "team": "t16",
+      "status": "review",
+      "reason": "unsupported or unclear fit",
+      "job": "prospect:t16:7:intro",
+      "booked": false,
+      "fact_ids": {
+        "permission": 167
+      },
+      "receipt_keys": [],
+      "steps": [
+        172,
+        173
+      ]
+    },
+    {
+      "team": "t17",
+      "status": "stalled",
+      "reason": "No further commitment recorded",
+      "job": "prospect:t17:15:follow",
+      "booked": false,
+      "fact_ids": {
+        "permission": 169,
+        "fit": 171
+      },
+      "receipt_keys": [
+        "intro/t17",
+        "follow/t17/1",
+        "follow/t17/2"
+      ],
+      "steps": [
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        251,
+        252,
+        253,
+        254,
+        267,
+        268,
+        269,
+        270
+      ]
+    },
+    {
+      "team": "t18",
+      "status": "quoted",
+      "reason": "No order or booking recorded",
+      "job": "prospect:t18:9:reply",
+      "booked": false,
+      "fact_ids": {
+        "fit": 185,
+        "permission": 200,
+        "decision": 202
+      },
+      "receipt_keys": [
+        "intro/t18",
+        "quote/t18"
+      ],
+      "steps": [
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        213,
+        214,
+        215,
+        216,
+        217
+      ]
+    },
+    {
+      "team": "t19",
+      "status": "opted out",
+      "reason": "Contact suppressed",
+      "job": "prospect:t19:9:reply",
+      "booked": false,
+      "fact_ids": {
+        "fit": 190,
+        "permission": 204
+      },
+      "receipt_keys": [
+        "intro/t19"
+      ],
+      "steps": [
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        218
+      ]
+    },
+    {
+      "team": "t20",
+      "status": "review",
+      "reason": "unsupported or unclear fit",
+      "job": "prospect:t20:8:intro",
+      "booked": false,
+      "fact_ids": {
+        "permission": 195
+      },
+      "receipt_keys": [],
+      "steps": [
+        207,
+        208
+      ]
+    },
+    {
+      "team": "t21",
+      "status": "booked",
+      "reason": "Calendar receipt recorded",
+      "job": "prospect:t21:10:reply",
+      "booked": true,
+      "fact_ids": {
+        "fit": 209,
+        "permission": 224,
+        "decision": 226,
+        "consent": 227
+      },
+      "receipt_keys": [
+        "intro/t21",
+        "call/t21"
+      ],
+      "steps": [
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        237,
+        238,
+        239,
+        240
+      ]
+    },
+    {
+      "team": "t22",
+      "status": "stalled",
+      "reason": "No further commitment recorded",
+      "job": "prospect:t22:17:follow",
+      "booked": false,
+      "fact_ids": {
+        "permission": 212,
+        "fit": 214
+      },
+      "receipt_keys": [
+        "intro/t22",
+        "follow/t22/1",
+        "follow/t22/2"
+      ],
+      "steps": [
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        263,
+        264,
+        265,
+        266,
+        271,
+        272,
+        273,
+        274
+      ]
+    },
+    {
+      "team": "t23",
+      "status": "review",
+      "reason": "unsupported or unclear fit",
+      "job": "prospect:t23:9:intro",
+      "booked": false,
+      "fact_ids": {
+        "permission": 219
+      },
+      "receipt_keys": [],
+      "steps": [
+        231,
+        232
+      ]
+    },
+    {
+      "team": "t24",
+      "status": "review",
+      "reason": "unsupported or unclear fit",
+      "job": "prospect:t24:10:intro",
+      "booked": false,
+      "fact_ids": {
+        "permission": 233
+      },
+      "receipt_keys": [],
+      "steps": [
+        241,
+        242
+      ]
+    },
+    {
+      "team": "t25",
+      "status": "booked",
+      "reason": "Calendar receipt recorded",
+      "job": "prospect:t25:11:reply",
+      "booked": true,
+      "fact_ids": {
+        "fit": 237,
+        "permission": 247,
+        "decision": 249,
+        "consent": 250
+      },
+      "receipt_keys": [
+        "intro/t25",
+        "call/t25"
+      ],
+      "steps": [
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        255,
+        256,
+        257,
+        258
+      ]
+    },
+    {
+      "team": "t26",
+      "status": "review",
+      "reason": "unsupported or unclear fit",
+      "job": "prospect:t26:10:intro",
+      "booked": false,
+      "fact_ids": {
+        "permission": 242
+      },
+      "receipt_keys": [],
+      "steps": [
+        249,
+        250
+      ]
+    }
+  ],
+  "states": {
+    "pilot updated": 2,
+    "review": 10,
+    "opted out": 3,
+    "held": 2,
+    "booked": 6,
+    "declined": 2,
+    "quoted": 2,
+    "stalled": 3
+  },
+  "roles": [
+    "conversation",
+    "delivery",
+    "lead",
+    "outreach",
+    "research"
+  ],
+  "usage": {
+    "calls": 150,
+    "input_tokens": 34891,
+    "output_tokens": 1646,
+    "elapsed_ms": 44668,
+    "api_cost_usd": 0
+  },
+  "by_day_agent": [
+    {
+      "day": 1,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 5,
+      "input_tokens": 855,
+      "output_tokens": 37,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 848,
+      "peak_context_bytes": 150,
+      "peak_step": 16
+    },
+    {
+      "day": 1,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 2,
+      "input_tokens": 476,
+      "output_tokens": 44,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1226,
+      "peak_context_bytes": 403,
+      "peak_step": 17
+    },
+    {
+      "day": 1,
+      "agent": "research",
+      "model": "qwen3:8b",
+      "calls": 3,
+      "input_tokens": 1109,
+      "output_tokens": 26,
+      "api_cost_usd": 0,
+      "context_limit": 920,
+      "max_prompt_bytes": 1864,
+      "peak_context_bytes": 787,
+      "peak_step": 21
+    },
+    {
+      "day": 2,
+      "agent": "conversation",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 268,
+      "output_tokens": 8,
+      "api_cost_usd": 0,
+      "context_limit": 1200,
+      "max_prompt_bytes": 1343,
+      "peak_context_bytes": 67,
+      "peak_step": 30
+    },
+    {
+      "day": 2,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 7,
+      "input_tokens": 1205,
+      "output_tokens": 52,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 849,
+      "peak_context_bytes": 151,
+      "peak_step": 42
+    },
+    {
+      "day": 2,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 3,
+      "input_tokens": 711,
+      "output_tokens": 72,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1206,
+      "peak_context_bytes": 383,
+      "peak_step": 43
+    },
+    {
+      "day": 2,
+      "agent": "research",
+      "model": "qwen3:8b",
+      "calls": 3,
+      "input_tokens": 1108,
+      "output_tokens": 29,
+      "api_cost_usd": 0,
+      "context_limit": 920,
+      "max_prompt_bytes": 1855,
+      "peak_context_bytes": 778,
+      "peak_step": 35
+    },
+    {
+      "day": 3,
+      "agent": "conversation",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 267,
+      "output_tokens": 7,
+      "api_cost_usd": 0,
+      "context_limit": 1200,
+      "max_prompt_bytes": 1327,
+      "peak_context_bytes": 51,
+      "peak_step": 58
+    },
+    {
+      "day": 3,
+      "agent": "delivery",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 164,
+      "output_tokens": 8,
+      "api_cost_usd": 0,
+      "context_limit": 950,
+      "max_prompt_bytes": 784,
+      "peak_context_bytes": 124,
+      "peak_step": 53
+    },
+    {
+      "day": 3,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 7,
+      "input_tokens": 1207,
+      "output_tokens": 51,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 849,
+      "peak_context_bytes": 151,
+      "peak_step": 63
+    },
+    {
+      "day": 3,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 2,
+      "input_tokens": 481,
+      "output_tokens": 49,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1206,
+      "peak_context_bytes": 383,
+      "peak_step": 72
+    },
+    {
+      "day": 3,
+      "agent": "research",
+      "model": "qwen3:8b",
+      "calls": 3,
+      "input_tokens": 1110,
+      "output_tokens": 25,
+      "api_cost_usd": 0,
+      "context_limit": 920,
+      "max_prompt_bytes": 1839,
+      "peak_context_bytes": 762,
+      "peak_step": 68
+    },
+    {
+      "day": 4,
+      "agent": "conversation",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 267,
+      "output_tokens": 7,
+      "api_cost_usd": 0,
+      "context_limit": 1200,
+      "max_prompt_bytes": 1329,
+      "peak_context_bytes": 53,
+      "peak_step": 81
+    },
+    {
+      "day": 4,
+      "agent": "delivery",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 169,
+      "output_tokens": 8,
+      "api_cost_usd": 0,
+      "context_limit": 950,
+      "max_prompt_bytes": 801,
+      "peak_context_bytes": 139,
+      "peak_step": 76
+    },
+    {
+      "day": 4,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 7,
+      "input_tokens": 1209,
+      "output_tokens": 51,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 849,
+      "peak_context_bytes": 151,
+      "peak_step": 80
+    },
+    {
+      "day": 4,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 2,
+      "input_tokens": 488,
+      "output_tokens": 59,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1242,
+      "peak_context_bytes": 419,
+      "peak_step": 88
+    },
+    {
+      "day": 4,
+      "agent": "research",
+      "model": "qwen3:8b",
+      "calls": 3,
+      "input_tokens": 1116,
+      "output_tokens": 25,
+      "api_cost_usd": 0,
+      "context_limit": 920,
+      "max_prompt_bytes": 1866,
+      "peak_context_bytes": 789,
+      "peak_step": 86
+    },
+    {
+      "day": 5,
+      "agent": "conversation",
+      "model": "qwen3:8b",
+      "calls": 2,
+      "input_tokens": 538,
+      "output_tokens": 15,
+      "api_cost_usd": 0,
+      "context_limit": 1200,
+      "max_prompt_bytes": 1344,
+      "peak_context_bytes": 68,
+      "peak_step": 100
+    },
+    {
+      "day": 5,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 8,
+      "input_tokens": 1384,
+      "output_tokens": 59,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 849,
+      "peak_context_bytes": 151,
+      "peak_step": 99
+    },
+    {
+      "day": 5,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 3,
+      "input_tokens": 716,
+      "output_tokens": 75,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1206,
+      "peak_context_bytes": 383,
+      "peak_step": 112
+    },
+    {
+      "day": 5,
+      "agent": "research",
+      "model": "qwen3:8b",
+      "calls": 3,
+      "input_tokens": 1108,
+      "output_tokens": 28,
+      "api_cost_usd": 0,
+      "context_limit": 920,
+      "max_prompt_bytes": 1836,
+      "peak_context_bytes": 759,
+      "peak_step": 116
+    },
+    {
+      "day": 6,
+      "agent": "conversation",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 267,
+      "output_tokens": 7,
+      "api_cost_usd": 0,
+      "context_limit": 1200,
+      "max_prompt_bytes": 1329,
+      "peak_context_bytes": 53,
+      "peak_step": 137
+    },
+    {
+      "day": 6,
+      "agent": "delivery",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 165,
+      "output_tokens": 8,
+      "api_cost_usd": 0,
+      "context_limit": 950,
+      "max_prompt_bytes": 783,
+      "peak_context_bytes": 123,
+      "peak_step": 132
+    },
+    {
+      "day": 6,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 8,
+      "input_tokens": 1384,
+      "output_tokens": 59,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 849,
+      "peak_context_bytes": 151,
+      "peak_step": 131
+    },
+    {
+      "day": 6,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 3,
+      "input_tokens": 711,
+      "output_tokens": 73,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1207,
+      "peak_context_bytes": 384,
+      "peak_step": 146
+    },
+    {
+      "day": 6,
+      "agent": "research",
+      "model": "qwen3:8b",
+      "calls": 3,
+      "input_tokens": 1111,
+      "output_tokens": 26,
+      "api_cost_usd": 0,
+      "context_limit": 920,
+      "max_prompt_bytes": 1839,
+      "peak_context_bytes": 762,
+      "peak_step": 142
+    },
+    {
+      "day": 7,
+      "agent": "conversation",
+      "model": "qwen3:8b",
+      "calls": 2,
+      "input_tokens": 534,
+      "output_tokens": 14,
+      "api_cost_usd": 0,
+      "context_limit": 1200,
+      "max_prompt_bytes": 1329,
+      "peak_context_bytes": 53,
+      "peak_step": 163
+    },
+    {
+      "day": 7,
+      "agent": "delivery",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 171,
+      "output_tokens": 8,
+      "api_cost_usd": 0,
+      "context_limit": 950,
+      "max_prompt_bytes": 799,
+      "peak_context_bytes": 137,
+      "peak_step": 156
+    },
+    {
+      "day": 7,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 8,
+      "input_tokens": 1384,
+      "output_tokens": 58,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 849,
+      "peak_context_bytes": 151,
+      "peak_step": 155
+    },
+    {
+      "day": 7,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 2,
+      "input_tokens": 481,
+      "output_tokens": 49,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1206,
+      "peak_context_bytes": 383,
+      "peak_step": 177
+    },
+    {
+      "day": 7,
+      "agent": "research",
+      "model": "qwen3:8b",
+      "calls": 3,
+      "input_tokens": 1110,
+      "output_tokens": 25,
+      "api_cost_usd": 0,
+      "context_limit": 920,
+      "max_prompt_bytes": 1839,
+      "peak_context_bytes": 762,
+      "peak_step": 173
+    },
+    {
+      "day": 8,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 5,
+      "input_tokens": 865,
+      "output_tokens": 37,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 849,
+      "peak_context_bytes": 151,
+      "peak_step": 197
+    },
+    {
+      "day": 8,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 2,
+      "input_tokens": 480,
+      "output_tokens": 44,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1225,
+      "peak_context_bytes": 402,
+      "peak_step": 204
+    },
+    {
+      "day": 8,
+      "agent": "research",
+      "model": "qwen3:8b",
+      "calls": 3,
+      "input_tokens": 1111,
+      "output_tokens": 26,
+      "api_cost_usd": 0,
+      "context_limit": 920,
+      "max_prompt_bytes": 1839,
+      "peak_context_bytes": 762,
+      "peak_step": 208
+    },
+    {
+      "day": 9,
+      "agent": "conversation",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 268,
+      "output_tokens": 7,
+      "api_cost_usd": 0,
+      "context_limit": 1200,
+      "max_prompt_bytes": 1329,
+      "peak_context_bytes": 53,
+      "peak_step": 214
+    },
+    {
+      "day": 9,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 7,
+      "input_tokens": 1211,
+      "output_tokens": 52,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 849,
+      "peak_context_bytes": 151,
+      "peak_step": 213
+    },
+    {
+      "day": 9,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 3,
+      "input_tokens": 723,
+      "output_tokens": 79,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1227,
+      "peak_context_bytes": 404,
+      "peak_step": 222
+    },
+    {
+      "day": 9,
+      "agent": "research",
+      "model": "qwen3:8b",
+      "calls": 3,
+      "input_tokens": 1108,
+      "output_tokens": 26,
+      "api_cost_usd": 0,
+      "context_limit": 920,
+      "max_prompt_bytes": 1836,
+      "peak_context_bytes": 759,
+      "peak_step": 226
+    },
+    {
+      "day": 10,
+      "agent": "conversation",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 267,
+      "output_tokens": 7,
+      "api_cost_usd": 0,
+      "context_limit": 1200,
+      "max_prompt_bytes": 1329,
+      "peak_context_bytes": 53,
+      "peak_step": 238
+    },
+    {
+      "day": 10,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 6,
+      "input_tokens": 1038,
+      "output_tokens": 44,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 849,
+      "peak_context_bytes": 151,
+      "peak_step": 237
+    },
+    {
+      "day": 10,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 2,
+      "input_tokens": 480,
+      "output_tokens": 46,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1227,
+      "peak_context_bytes": 404,
+      "peak_step": 246
+    },
+    {
+      "day": 10,
+      "agent": "research",
+      "model": "qwen3:8b",
+      "calls": 3,
+      "input_tokens": 1115,
+      "output_tokens": 23,
+      "api_cost_usd": 0,
+      "context_limit": 920,
+      "max_prompt_bytes": 1851,
+      "peak_context_bytes": 774,
+      "peak_step": 250
+    },
+    {
+      "day": 11,
+      "agent": "conversation",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 267,
+      "output_tokens": 7,
+      "api_cost_usd": 0,
+      "context_limit": 1200,
+      "max_prompt_bytes": 1329,
+      "peak_context_bytes": 53,
+      "peak_step": 256
+    },
+    {
+      "day": 11,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 2,
+      "input_tokens": 346,
+      "output_tokens": 15,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 849,
+      "peak_context_bytes": 151,
+      "peak_step": 255
+    },
+    {
+      "day": 11,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 1,
+      "input_tokens": 242,
+      "output_tokens": 25,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1225,
+      "peak_context_bytes": 402,
+      "peak_step": 252
+    },
+    {
+      "day": 13,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 2,
+      "input_tokens": 346,
+      "output_tokens": 16,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 848,
+      "peak_context_bytes": 150,
+      "peak_step": 259
+    },
+    {
+      "day": 13,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 2,
+      "input_tokens": 480,
+      "output_tokens": 54,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1225,
+      "peak_context_bytes": 402,
+      "peak_step": 260
+    },
+    {
+      "day": 15,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 1,
+      "input_tokens": 173,
+      "output_tokens": 8,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 848,
+      "peak_context_bytes": 150,
+      "peak_step": 267
+    },
+    {
+      "day": 15,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 1,
+      "input_tokens": 243,
+      "output_tokens": 25,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1226,
+      "peak_context_bytes": 403,
+      "peak_step": 268
+    },
+    {
+      "day": 17,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 1,
+      "input_tokens": 173,
+      "output_tokens": 8,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 848,
+      "peak_context_bytes": 150,
+      "peak_step": 271
+    },
+    {
+      "day": 17,
+      "agent": "outreach",
+      "model": "qwen3:4b-instruct",
+      "calls": 1,
+      "input_tokens": 238,
+      "output_tokens": 21,
+      "api_cost_usd": 0,
+      "context_limit": 1300,
+      "max_prompt_bytes": 1199,
+      "peak_context_bytes": 376,
+      "peak_step": 272
+    },
+    {
+      "day": 20,
+      "agent": "conversation",
+      "model": "qwen3:8b",
+      "calls": 1,
+      "input_tokens": 271,
+      "output_tokens": 7,
+      "api_cost_usd": 0,
+      "context_limit": 1200,
+      "max_prompt_bytes": 1342,
+      "peak_context_bytes": 66,
+      "peak_step": 276
+    },
+    {
+      "day": 20,
+      "agent": "lead",
+      "model": "qwen3:4b-instruct",
+      "calls": 1,
+      "input_tokens": 172,
+      "output_tokens": 7,
+      "api_cost_usd": 0,
+      "context_limit": 520,
+      "max_prompt_bytes": 848,
+      "peak_context_bytes": 150,
+      "peak_step": 275
+    }
+  ],
+  "commercial_evidence": [
+    {
+      "receipt": "intro/gc",
+      "day": 1,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/bl",
+      "day": 1,
+      "offer_fact": 2,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md"
+    },
+    {
+      "receipt": "quote/bl",
+      "day": 2,
+      "offer_fact": 2,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md"
+    },
+    {
+      "receipt": "intro/ma",
+      "day": 2,
+      "offer_fact": 2,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md"
+    },
+    {
+      "receipt": "intro/t01",
+      "day": 2,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t02",
+      "day": 2,
+      "offer_fact": 2,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md"
+    },
+    {
+      "receipt": "order/larkspur/bl",
+      "day": 3,
+      "offer_fact": 2,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md"
+    },
+    {
+      "receipt": "intro/t03",
+      "day": 3,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t05",
+      "day": 3,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t06",
+      "day": 4,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t07",
+      "day": 4,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "quote/t06",
+      "day": 5,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "quote/t07",
+      "day": 5,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t09",
+      "day": 5,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t10",
+      "day": 5,
+      "offer_fact": 2,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md"
+    },
+    {
+      "receipt": "intro/t11",
+      "day": 5,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "order/halden/t06",
+      "day": 6,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t13",
+      "day": 6,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t14",
+      "day": 6,
+      "offer_fact": 2,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md"
+    },
+    {
+      "receipt": "intro/t15",
+      "day": 7,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t17",
+      "day": 7,
+      "offer_fact": 1,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t18",
+      "day": 8,
+      "offer_fact": 2,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md"
+    },
+    {
+      "receipt": "intro/t19",
+      "day": 8,
+      "offer_fact": 179,
+      "revision": 2,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "quote/t18",
+      "day": 9,
+      "offer_fact": 2,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md"
+    },
+    {
+      "receipt": "intro/t21",
+      "day": 9,
+      "offer_fact": 179,
+      "revision": 2,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    },
+    {
+      "receipt": "intro/t22",
+      "day": 9,
+      "offer_fact": 2,
+      "revision": 1,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/README.md"
+    },
+    {
+      "receipt": "intro/t25",
+      "day": 10,
+      "offer_fact": 179,
+      "revision": 2,
+      "evidence": "https://github.com/ibso99/TRP2-week2-forgeflow/blob/d72811f4228f99aa2f18b293af324a73cae1acb3/RELEASES.md"
+    }
+  ],
+  "forecasts": [
+    {
+      "day": 7,
+      "step": 180,
+      "observed": 3,
+      "predicted": 8,
+      "revise": true
+    },
+    {
+      "day": 28,
+      "step": 279,
+      "observed": 6,
+      "predicted": 12,
+      "revise": false
+    }
+  ],
+  "context_comparison": {
+    "scoped_bytes": 46321,
+    "shared_bytes": 86452,
+    "shared_overruns": 22
+  }
+}

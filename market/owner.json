@@ -1,0 +1,13 @@
+{
+  "template": "approve",
+  "order": "approve",
+  "quote": "approve",
+  "discount": "refuse",
+  "discount_pct": 15,
+  "edit_day": 8,
+  "product": "halden",
+  "new_usd": 925,
+  "forecast_7d": 8,
+  "forecast_28d": 12,
+  "script": "Use the approved discovery text. If an owner declines a discount never quote the reduced amount. After day seven, ask who signs before proposing time."
+}

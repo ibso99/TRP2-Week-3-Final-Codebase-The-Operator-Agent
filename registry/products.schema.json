@@ -1,0 +1,64 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "revision",
+      "need",
+      "usd",
+      "for_whom",
+      "claim",
+      "channel",
+      "evidence",
+      "limit"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "need": {
+        "type": "string",
+        "minLength": 1
+      },
+      "usd": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "for_whom": {
+        "type": "string",
+        "minLength": 1
+      },
+      "claim": {
+        "type": "string",
+        "minLength": 1
+      },
+      "channel": {
+        "type": "string",
+        "minLength": 1
+      },
+      "evidence": {
+        "type": "string",
+        "minLength": 1
+      },
+      "limit": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "minItems": 2,
+  "uniqueItems": true,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
