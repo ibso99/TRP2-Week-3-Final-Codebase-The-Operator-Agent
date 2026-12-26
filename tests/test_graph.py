@@ -183,7 +183,9 @@ class GraphTests(unittest.TestCase):
         self.assertTrue(done)
         self.assertEqual(prompts, ["template", "template", "quote", "order"])
         with session(self.out) as env:
-            self.assertEqual(env.store.get(("prospects",), "bl").value["fit"], "larkspur")
+            self.assertEqual(env.desk.profile("bl")["fit"], "larkspur")
+            stored = env.store.get(("prospects",), "bl").value
+            self.assertTrue({"first", "fit"}.isdisjoint(stored))
             self.assertIsNone(env.store.get(("prospects",), "gc"))
             self.assertEqual(len(env.brain.calls), 10)
             self.assertTrue(

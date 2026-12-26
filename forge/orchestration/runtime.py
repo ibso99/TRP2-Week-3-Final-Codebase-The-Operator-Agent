@@ -108,6 +108,7 @@ class Session:
             self.store = SqliteStore(connection("shared.sqlite"))
             self.store.setup()
             self.store.conn.commit()
+            self.desk.attach_store(self.store)
             self.saver = SqliteSaver(connection("checkpoints.sqlite"))
             self.saver.setup()
             self.accounts = {item["id"]: item for item in load("market/teams.json")}
@@ -323,6 +324,8 @@ class Session:
                 self.may_run()
         else:
             busy = self.active() is not None
+            if stop and self.desk.forgotten(team):
+                return {"job": key, "outcome": "stop"}
             if stop and (busy or self._paused()):
                 return self._record_opt_out(event)
             if busy:

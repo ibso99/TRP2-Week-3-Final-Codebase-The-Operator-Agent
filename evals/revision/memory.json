@@ -1,0 +1,257 @@
+{
+  "scope": "Offline LangGraph with SQLite, default baseline prompt profile, scripted owner and mock Ollama transport. No live inference, platform runs or grades.",
+  "design": "Three synthetic teams per case. Each starts with its own day-1 introduction, a correction or erasure, then a restart. Corrections exercise day-5 reminders. Erasure measures active records and checks unchanged receipts and traces.",
+  "before_commit": "ad2e8c0abecea957f47bb962fd21b95416b3f86c",
+  "before": {
+    "graph_sources_sha256": "97c6ade5485e77010321e351fd79ea4125082f4ad37b252cd4c0dff1386112fc",
+    "fixtures_sha256": "26f48908fe81e13d2ab9346ddcf9b733a02bb2681cc7a260ad1de344a31527a1",
+    "cases": {
+      "correct_name": {
+        "passes": 0,
+        "trials": [
+          {
+            "team": "bl",
+            "stale_shared_field": true,
+            "outcome": "never",
+            "followup_receipts": 0,
+            "corrected_greeting": false,
+            "passed": false
+          },
+          {
+            "team": "t06",
+            "stale_shared_field": true,
+            "outcome": "never",
+            "followup_receipts": 0,
+            "corrected_greeting": false,
+            "passed": false
+          },
+          {
+            "team": "t12",
+            "stale_shared_field": true,
+            "outcome": "never",
+            "followup_receipts": 0,
+            "corrected_greeting": false,
+            "passed": false
+          }
+        ]
+      },
+      "change_fit": {
+        "passes": 0,
+        "trials": [
+          {
+            "team": "bl",
+            "stale_shared_field": true,
+            "outcome": "done",
+            "followup_receipts": 1,
+            "corrected_greeting": null,
+            "passed": false
+          },
+          {
+            "team": "t06",
+            "stale_shared_field": true,
+            "outcome": "done",
+            "followup_receipts": 1,
+            "corrected_greeting": null,
+            "passed": false
+          },
+          {
+            "team": "t12",
+            "stale_shared_field": true,
+            "outcome": "done",
+            "followup_receipts": 1,
+            "corrected_greeting": null,
+            "passed": false
+          }
+        ]
+      },
+      "forget": {
+        "passes": 0,
+        "trials": [
+          {
+            "team": "bl",
+            "before_forget": {
+              "profile": 1,
+              "grants": 1,
+              "activities": 1
+            },
+            "after_restart": {
+              "profile": 1,
+              "grants": 1,
+              "activities": 1
+            },
+            "active_fields": [
+              "permission"
+            ],
+            "suppressed": true,
+            "history_preserved": true,
+            "passed": false
+          },
+          {
+            "team": "t06",
+            "before_forget": {
+              "profile": 1,
+              "grants": 1,
+              "activities": 1
+            },
+            "after_restart": {
+              "profile": 1,
+              "grants": 1,
+              "activities": 1
+            },
+            "active_fields": [
+              "permission"
+            ],
+            "suppressed": true,
+            "history_preserved": true,
+            "passed": false
+          },
+          {
+            "team": "t12",
+            "before_forget": {
+              "profile": 1,
+              "grants": 1,
+              "activities": 1
+            },
+            "after_restart": {
+              "profile": 1,
+              "grants": 1,
+              "activities": 1
+            },
+            "active_fields": [
+              "permission"
+            ],
+            "suppressed": true,
+            "history_preserved": true,
+            "passed": false
+          }
+        ]
+      }
+    }
+  },
+  "after": {
+    "graph_sources_sha256": "0ba90740bdfc13ea4f326bdb56466451a2d6fcf65491350f0dc50e63d4ac7ab0",
+    "fixtures_sha256": "26f48908fe81e13d2ab9346ddcf9b733a02bb2681cc7a260ad1de344a31527a1",
+    "cases": {
+      "correct_name": {
+        "passes": 3,
+        "trials": [
+          {
+            "team": "bl",
+            "stale_shared_field": false,
+            "outcome": "done",
+            "followup_receipts": 1,
+            "corrected_greeting": true,
+            "passed": true
+          },
+          {
+            "team": "t06",
+            "stale_shared_field": false,
+            "outcome": "done",
+            "followup_receipts": 1,
+            "corrected_greeting": true,
+            "passed": true
+          },
+          {
+            "team": "t12",
+            "stale_shared_field": false,
+            "outcome": "done",
+            "followup_receipts": 1,
+            "corrected_greeting": true,
+            "passed": true
+          }
+        ]
+      },
+      "change_fit": {
+        "passes": 3,
+        "trials": [
+          {
+            "team": "bl",
+            "stale_shared_field": false,
+            "outcome": "no eligible introduction",
+            "followup_receipts": 0,
+            "corrected_greeting": null,
+            "passed": true
+          },
+          {
+            "team": "t06",
+            "stale_shared_field": false,
+            "outcome": "no eligible introduction",
+            "followup_receipts": 0,
+            "corrected_greeting": null,
+            "passed": true
+          },
+          {
+            "team": "t12",
+            "stale_shared_field": false,
+            "outcome": "no eligible introduction",
+            "followup_receipts": 0,
+            "corrected_greeting": null,
+            "passed": true
+          }
+        ]
+      },
+      "forget": {
+        "passes": 3,
+        "trials": [
+          {
+            "team": "bl",
+            "before_forget": {
+              "profile": 1,
+              "grants": 1,
+              "activities": 1
+            },
+            "after_restart": {
+              "profile": 0,
+              "grants": 0,
+              "activities": 0
+            },
+            "active_fields": [
+              "permission"
+            ],
+            "suppressed": true,
+            "history_preserved": true,
+            "passed": true
+          },
+          {
+            "team": "t06",
+            "before_forget": {
+              "profile": 1,
+              "grants": 1,
+              "activities": 1
+            },
+            "after_restart": {
+              "profile": 0,
+              "grants": 0,
+              "activities": 0
+            },
+            "active_fields": [
+              "permission"
+            ],
+            "suppressed": true,
+            "history_preserved": true,
+            "passed": true
+          },
+          {
+            "team": "t12",
+            "before_forget": {
+              "profile": 1,
+              "grants": 1,
+              "activities": 1
+            },
+            "after_restart": {
+              "profile": 0,
+              "grants": 0,
+              "activities": 0
+            },
+            "active_fields": [
+              "permission"
+            ],
+            "suppressed": true,
+            "history_preserved": true,
+            "passed": true
+          }
+        ]
+      }
+    }
+  }
+}

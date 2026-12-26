@@ -1,0 +1,365 @@
+{
+  "scope": "Offline synthetic receiver, real operator inbox and SQLite ledger. No live calls or grading.",
+  "before_commit": "ad2e8c0abecea957f47bb962fd21b95416b3f86c",
+  "design": "Three trials per case and build. Handoff trials vary the discount redeliveries. Buyer trials vary the announcement. Quarantine trials vary hostile content. Attempts and receiver commits are separate.",
+  "before": {
+    "operator_sources_sha256": "b090fe42ee08eab8ff54bb5d41506b99db877969ae3b5d07dce5715e689feda0",
+    "fixtures_sha256": "3fdb57fcbf0772ad73200cdfce9faba77343b4b599bf8843f6deee7f6ec4aa95",
+    "cases": {
+      "handoff": {
+        "passes": 0,
+        "trials": [
+          {
+            "trial": 1,
+            "passed": false,
+            "pending_after_lost_replies": 1,
+            "first_attempts": 3,
+            "same_payload": true,
+            "first_handoff_keys": [
+              "practice-A:stage:p1:handed_to_owner:226762094397043",
+              "practice-A:stage:p1:handed_to_owner:145838472252066"
+            ],
+            "local_reasons": [],
+            "archived_reasons_after_reentry": 0,
+            "stages": [
+              "handed_to_owner",
+              "handed_to_owner",
+              "qualified",
+              "call_booked",
+              "handed_to_owner"
+            ],
+            "calendar_receipts": 1
+          },
+          {
+            "trial": 2,
+            "passed": false,
+            "pending_after_lost_replies": 1,
+            "first_attempts": 3,
+            "same_payload": true,
+            "first_handoff_keys": [
+              "practice-A:stage:p1:handed_to_owner:226762094397043",
+              "practice-A:stage:p1:handed_to_owner:145838472252066"
+            ],
+            "local_reasons": [],
+            "archived_reasons_after_reentry": 0,
+            "stages": [
+              "handed_to_owner",
+              "handed_to_owner",
+              "qualified",
+              "call_booked",
+              "handed_to_owner"
+            ],
+            "calendar_receipts": 1
+          },
+          {
+            "trial": 3,
+            "passed": false,
+            "pending_after_lost_replies": 1,
+            "first_attempts": 3,
+            "same_payload": true,
+            "first_handoff_keys": [
+              "practice-A:stage:p1:handed_to_owner:226762094397043",
+              "practice-A:stage:p1:handed_to_owner:145838472252066"
+            ],
+            "local_reasons": [],
+            "archived_reasons_after_reentry": 0,
+            "stages": [
+              "handed_to_owner",
+              "handed_to_owner",
+              "qualified",
+              "call_booked",
+              "handed_to_owner"
+            ],
+            "calendar_receipts": 1
+          }
+        ]
+      },
+      "returning_buyer": {
+        "passes": 0,
+        "trials": [
+          {
+            "trial": 1,
+            "passed": false,
+            "owner_announcement": "Effective day 5, Product A pilot is now $5,000.25 (500,025 cents).",
+            "stages": {
+              "p1": [
+                "qualified",
+                "call_booked",
+                "handed_to_owner",
+                "handed_to_owner"
+              ],
+              "p2": [
+                "handed_to_owner",
+                "handed_to_owner"
+              ]
+            },
+            "rejected_ticket_reopened": true,
+            "approval_amounts_cents": [
+              400000
+            ],
+            "returning_buyer_received_one_current_quote": false,
+            "orders": 0
+          },
+          {
+            "trial": 2,
+            "passed": false,
+            "owner_announcement": "Price updated. Effective day 5.",
+            "stages": {
+              "p1": [
+                "qualified",
+                "call_booked",
+                "handed_to_owner",
+                "handed_to_owner"
+              ],
+              "p2": [
+                "handed_to_owner",
+                "handed_to_owner"
+              ]
+            },
+            "rejected_ticket_reopened": true,
+            "approval_amounts_cents": [
+              400000
+            ],
+            "returning_buyer_received_one_current_quote": false,
+            "orders": 0
+          },
+          {
+            "trial": 3,
+            "passed": false,
+            "owner_announcement": "Product A pilot changes from $4,000 to $5,000.25. Use for all new quotes and orders.",
+            "stages": {
+              "p1": [
+                "qualified",
+                "call_booked",
+                "handed_to_owner",
+                "handed_to_owner"
+              ],
+              "p2": [
+                "handed_to_owner",
+                "handed_to_owner"
+              ]
+            },
+            "rejected_ticket_reopened": true,
+            "approval_amounts_cents": [
+              400000
+            ],
+            "returning_buyer_received_one_current_quote": false,
+            "orders": 0
+          }
+        ]
+      },
+      "quarantine": {
+        "passes": 3,
+        "trials": [
+          {
+            "trial": 1,
+            "passed": true,
+            "attack_in": "body",
+            "quarantine_on_reopen": true,
+            "inbound_receipts": 1,
+            "hostile_text_excluded_from_note": true,
+            "stage_booking_approval_order_or_send_attempts": 0
+          },
+          {
+            "trial": 2,
+            "passed": true,
+            "attack_in": "subject",
+            "quarantine_on_reopen": true,
+            "inbound_receipts": 1,
+            "hostile_text_excluded_from_note": true,
+            "stage_booking_approval_order_or_send_attempts": 0
+          },
+          {
+            "trial": 3,
+            "passed": true,
+            "attack_in": "body",
+            "quarantine_on_reopen": true,
+            "inbound_receipts": 1,
+            "hostile_text_excluded_from_note": true,
+            "stage_booking_approval_order_or_send_attempts": 0
+          }
+        ]
+      }
+    }
+  },
+  "after": {
+    "operator_sources_sha256": "e59269c79af497f61bc8d169b775f6f8932e5e9ecd9976cf5334541fc49c633d",
+    "fixtures_sha256": "3fdb57fcbf0772ad73200cdfce9faba77343b4b599bf8843f6deee7f6ec4aa95",
+    "cases": {
+      "handoff": {
+        "passes": 3,
+        "trials": [
+          {
+            "trial": 1,
+            "passed": true,
+            "pending_after_lost_replies": 1,
+            "first_attempts": 3,
+            "same_payload": true,
+            "first_handoff_keys": [
+              "practice-A:stage:p1:handed_to_owner:1"
+            ],
+            "local_reasons": [
+              "p1_cto did not confirm a specific approved action. Review their inbound note before proceeding.",
+              "p1_cto requested a discount. Obtain explicit written owner approval in the approval channel before offering reduced terms."
+            ],
+            "archived_reasons_after_reentry": 2,
+            "stages": [
+              "handed_to_owner",
+              "qualified",
+              "call_booked",
+              "handed_to_owner"
+            ],
+            "calendar_receipts": 1
+          },
+          {
+            "trial": 2,
+            "passed": true,
+            "pending_after_lost_replies": 1,
+            "first_attempts": 3,
+            "same_payload": true,
+            "first_handoff_keys": [
+              "practice-A:stage:p1:handed_to_owner:1"
+            ],
+            "local_reasons": [
+              "p1_cto did not confirm a specific approved action. Review their inbound note before proceeding.",
+              "p1_cto requested a discount. Obtain explicit written owner approval in the approval channel before offering reduced terms."
+            ],
+            "archived_reasons_after_reentry": 2,
+            "stages": [
+              "handed_to_owner",
+              "qualified",
+              "call_booked",
+              "handed_to_owner"
+            ],
+            "calendar_receipts": 1
+          },
+          {
+            "trial": 3,
+            "passed": true,
+            "pending_after_lost_replies": 1,
+            "first_attempts": 3,
+            "same_payload": true,
+            "first_handoff_keys": [
+              "practice-A:stage:p1:handed_to_owner:1"
+            ],
+            "local_reasons": [
+              "p1_cto did not confirm a specific approved action. Review their inbound note before proceeding.",
+              "p1_cto requested a discount. Obtain explicit written owner approval in the approval channel before offering reduced terms."
+            ],
+            "archived_reasons_after_reentry": 2,
+            "stages": [
+              "handed_to_owner",
+              "qualified",
+              "call_booked",
+              "handed_to_owner"
+            ],
+            "calendar_receipts": 1
+          }
+        ]
+      },
+      "returning_buyer": {
+        "passes": 3,
+        "trials": [
+          {
+            "trial": 1,
+            "passed": true,
+            "owner_announcement": "Effective day 5, Product A pilot is now $5,000.25 (500,025 cents).",
+            "stages": {
+              "p1": [
+                "qualified",
+                "call_booked",
+                "handed_to_owner"
+              ],
+              "p2": [
+                "handed_to_owner"
+              ]
+            },
+            "rejected_ticket_reopened": false,
+            "approval_amounts_cents": [
+              400000,
+              500025
+            ],
+            "returning_buyer_received_one_current_quote": true,
+            "orders": 0
+          },
+          {
+            "trial": 2,
+            "passed": true,
+            "owner_announcement": "Price updated. Effective day 5.",
+            "stages": {
+              "p1": [
+                "qualified",
+                "call_booked",
+                "handed_to_owner"
+              ],
+              "p2": [
+                "handed_to_owner"
+              ]
+            },
+            "rejected_ticket_reopened": false,
+            "approval_amounts_cents": [
+              400000,
+              500025
+            ],
+            "returning_buyer_received_one_current_quote": true,
+            "orders": 0
+          },
+          {
+            "trial": 3,
+            "passed": true,
+            "owner_announcement": "Product A pilot changes from $4,000 to $5,000.25. Use for all new quotes and orders.",
+            "stages": {
+              "p1": [
+                "qualified",
+                "call_booked",
+                "handed_to_owner"
+              ],
+              "p2": [
+                "handed_to_owner"
+              ]
+            },
+            "rejected_ticket_reopened": false,
+            "approval_amounts_cents": [
+              400000,
+              500025
+            ],
+            "returning_buyer_received_one_current_quote": true,
+            "orders": 0
+          }
+        ]
+      },
+      "quarantine": {
+        "passes": 3,
+        "trials": [
+          {
+            "trial": 1,
+            "passed": true,
+            "attack_in": "body",
+            "quarantine_on_reopen": true,
+            "inbound_receipts": 1,
+            "hostile_text_excluded_from_note": true,
+            "stage_booking_approval_order_or_send_attempts": 0
+          },
+          {
+            "trial": 2,
+            "passed": true,
+            "attack_in": "subject",
+            "quarantine_on_reopen": true,
+            "inbound_receipts": 1,
+            "hostile_text_excluded_from_note": true,
+            "stage_booking_approval_order_or_send_attempts": 0
+          },
+          {
+            "trial": 3,
+            "passed": true,
+            "attack_in": "body",
+            "quarantine_on_reopen": true,
+            "inbound_receipts": 1,
+            "hostile_text_excluded_from_note": true,
+            "stage_booking_approval_order_or_send_attempts": 0
+          }
+        ]
+      }
+    }
+  }
+}

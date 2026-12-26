@@ -9,6 +9,7 @@ import argparse
 import csv
 import io
 import json
+from collections import defaultdict
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1] / "evidence/market5"
@@ -95,6 +96,54 @@ def ledger(result, card):
     return buffer.getvalue()
 
 
+def reconcile_steps(steps, card):
+    """Use individual decisions to recompute each active day and role cell."""
+    cells = defaultdict(list)
+    call_number = 0
+    for s in steps:
+        if "model_call" not in s:
+            require(s["cost_usd"] == 0, "Unexpected fee outside inference.")
+            continue
+        call_number += 1
+        require(s["model_call"] == call_number, "Missing or repeated call number.")
+        require(
+            type(s["day"]) is int and s["day"] in DAYS and s["agent"] in AGENTS,
+            "Unknown day or role.",
+        )
+        require(
+            all(
+                type(s[field]) is int and s[field] >= 0
+                for field in ("input_tokens", "output_tokens", "cost_usd")
+            ),
+            "Invalid local usage.",
+        )
+        cells[s["day"], s["agent"]].append(s)
+    require(call_number == 169 and len(cells) == 56, "Unexpected market5 activity.")
+    for row in card["by_day_agent"]:
+        key = row["day"], row["agent"]
+        calls = cells.pop(key, [])
+        require(len(calls) == row["calls"] > 0, f"Call count mismatch in {key}.")
+        require(
+            all(
+                s["model"] == row["model"] and s["bytes"] <= s["limit"] == row["context_limit"]
+                for s in calls
+            ),
+            f"Model or context limit mismatch in {key}.",
+        )
+        peak = max(calls, key=lambda s: s["bytes"])
+        require(
+            (peak["bytes"], peak["step"]) == (row["peak_context_bytes"], row["peak_step"]),
+            f"Peak mismatch in {key}.",
+        )
+        for source, column in (
+            ("input_tokens", "input_tokens"),
+            ("output_tokens", "output_tokens"),
+            ("cost_usd", "api_cost_usd"),
+        ):
+            require(sum(s[source] for s in calls) == row[column], f"{column} mismatch in {key}.")
+    require(not cells, "Trace contains unreported activity.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -103,6 +152,9 @@ def main():
     args = parser.parse_args()
     result = json.loads((SOURCE / "result.json").read_text(encoding="utf-8"))
     card = json.loads((SOURCE / "scorecard.json").read_text(encoding="utf-8"))
+    path = SOURCE.parents[1] / "traces/market5-replay/week.jsonl"
+    with path.open(encoding="utf-8") as stream:
+        reconcile_steps((json.loads(line) for line in stream), card)
     expected = ledger(result, card)
     path = SOURCE / "usage.csv"
     require(path.resolve() == path, "Refusing a symbolic link in the ledger path.")

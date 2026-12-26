@@ -34,19 +34,13 @@ def json_text(data):
     return json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
-def replay(folder):
+def drive_recording(folder, original, recording):
+    """Run the selected graph with archived choices only after matching every input."""
     from forge.desk import digest
-    from forge.evaluation import evidence
     from forge.orchestration import runtime
     from forge.simulation.calendar import drive
 
-    names = ["result", "scorecard", "receipt-index", "order-steps", "offline-decisions"]
-    files = {name: read(SOURCE / f"{name}.json") for name in names}
-    hashes = {f"{k}.json": digest(v) for k, v in files.items()}
-    original = files["result"]
-    recording = files["offline-decisions"]["runs"]["market5"]
     rows = recording["rows"]
-    require(len(rows) == 169, "Expected all 169 recorded decisions.")
     sequence = iter(rows)
     roles = []
 
@@ -87,10 +81,27 @@ def replay(folder):
         redirect_stdout(io.StringIO()),
         runtime.Session(folder) as session,
     ):
-        session.select_profile("market")
-        require(drive(session, "market", scripted=True), "Graph stopped before completion.")
+        session.select_profile(original["prompt_profile"])
+        require(
+            drive(session, original["mode"], scripted=original["owner"] == "scripted"),
+            "Graph stopped before completion.",
+        )
         require(roles == [c["agent"] for c in session.brain.calls], "Role sequence changed.")
-    require(len(roles) == 169, "Graph skipped recorded decisions.")
+    require(len(roles) == len(rows), "Graph skipped recorded decisions.")
+    return roles
+
+
+def replay(folder):
+    from forge.desk import digest
+    from forge.evaluation import evidence
+
+    names = ["result", "scorecard", "receipt-index", "order-steps", "offline-decisions"]
+    files = {name: read(SOURCE / f"{name}.json") for name in names}
+    hashes = {f"{k}.json": digest(v) for k, v in files.items()}
+    original = files["result"]
+    recording = files["offline-decisions"]["runs"]["market5"]
+    require(len(recording["rows"]) == 169, "Expected all 169 recorded decisions.")
+    roles = drive_recording(folder, original, recording)
 
     receipts = read(folder / "traces/receipts.json")
     index = files["receipt-index"]

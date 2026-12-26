@@ -51,8 +51,24 @@ Both product capabilities are deliberately narrow. The same graph handles both o
 | Delivery | 8B | 6 | 1,008 | 48 | 1,904 | 0 |
 | **Total** | | **169** | **36,749** | **1,970** | **47,303** | **0** |
 
+### How the totals reconcile
+
+The [usage ledger](evidence/market5/usage.csv) has **28 days × 5 roles = 140 data rows**, plus its header. The [scorecard](evidence/market5/scorecard.json) supplies 56 active pairs. The other 84 pairs have zero calls. Day 1 Lead, for instance, contributed 5 calls, 855 input tokens and 37 output tokens. These numbers are part of the Lead total, not extra workload.
+
+[The audit](tools/verify_usage.py) groups the 169 reconstructed model steps by day and role and compares the calls, tokens, API cost and peak context with each active pair. It then checks the row sums by day, by agent and overall against the original report. [A negative test](tests/test_evidence_revision.py) moves tokens between pairs while preserving every total. The audit rejects the altered data. Summed latency comes only from the original role and day totals. The recorded-choice replay cannot measure it.
+
+### Which evaluation counts apply
+
+| Suite | Unit | Raw and guarded outcomes |
+|---|---|---|
+| Core | 14 distinct cases × 3 trials = 42 decisions | Both passed 42/42 decisions and 14/14 cases under pass³ |
+| Additional pricing and consent | 8 cases × 1 trial | Both passed 8/8 |
+| Separate handoff run | 8 cases × 1 trial | Both passed 8/8 |
+
+[The ledger](evals/revision/probe-trials.csv) records 50 decisions from one evaluation and eight from a different handoff run. They sit outside the 169 sales-week calls. The [revision experiments](evals/revision/README.md) separately measure restarts, memory, pricing and CRM behavior using simulated responses.
+
 ## What improved and what it cost
 
 Against [Intent 2.3.0](evidence/market5-intent/result.json), the [paired comparison](evidence/market5/market-comparison.md) shows one additional booking (t04), one additional order, 14 more messages and 19 more calls. Booking yield fell from 6/35 to 7/49 per message. The Market profile reached more teams at higher workload. One pair cannot isolate which change caused the result.
 
-All 14 core cases passed on each of three trials, both raw and guarded. The eight supplemental cases passed once each. [Local evaluation](evals/market5/market5-eval/langsmith-local.json) measures decisions on these prompts. [Failures](FAILURES.md) shows what the isolated tests missed, including the lost update and the platform’s duplicate effects.
+The [rules control](traces/summary.json) reached the same seven bookings with 49 messages. The evidence supports a more reliable follow-through on t06 than Market 4. It cannot establish a booking advantage over rules. [Failure analysis](FAILURES.md) explains why an isolated decision test missed a lost update.

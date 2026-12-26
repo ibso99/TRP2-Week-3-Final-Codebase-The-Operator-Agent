@@ -20,6 +20,8 @@ The byte-preserved selection came from `ForgeFlow-Simulation-Handoff.zip`. The 4
 
 The [351 steps](../traces/market5-replay/week.jsonl), [67 receipts](../traces/market5-replay/receipts.json) and [four snapshots](../memory/market5-replay/) were regenerated offline. All receipt hashes, the ordered list digest and 30 archived order steps matched. The [verification record](../traces/market5-replay/provenance.json) identifies what was checked. There were no original full-week snapshots in the supplied export against which to compare every fact. The original reports refer to private run databases and relative files from the Mac. Those references describe the source run. Use the replay folders here for the reconstructed trail.
 
+[Recorded probes](../evals/revision/recorded-probes.json) select 50 evaluation choices and eight handoff choices from the same decision export. [The trial ledger](../evals/revision/probe-trials.csv) reconstructs the case and repetition for each choice. These files and the [paired revision experiments](../evals/revision/README.md) are additional evidence outside the original 42-file manifest.
+
 ## Other evidence
 
 [Root traces](../traces/week.jsonl), [root memory](../memory/week-4.json), [root evaluation trials](../evals/trials.json) and their companion files are a separate rules-only control. They are preserved for exact reproduction by `bash check.sh`. The [platform debrief review](../docs/READINESS.md) is a transcription and analysis of supplied feedback, separate from all these local runs. No raw Relay logs, private prompts, operator tokens or SQLite databases belong here.

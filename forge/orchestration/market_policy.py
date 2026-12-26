@@ -45,36 +45,91 @@ def instant(now):
         return 0
 
 
+# Only accept a price announcement. A second policy, exception or unfamiliar
+# instruction needs owner review even when the structured amount is valid.
+PRICE_WORDS = frozenset(
+    """
+    a product pilot pilots price prices pricing cost fee rate list new current standard
+    is are has been be will now effective immediately as of on from to for in the
+    change changes changed changing increase increases increased raised updated update
+    going forward onwards starting day today
+    """.split()
+)
+NUMBER = r"(?:\d{1,3}(?:,\d{3})+|\d{1,12})"
+MONEY = re.compile(
+    rf"(?:\$\s*|\bUSD\s+)({NUMBER})(?:\.(\d{{1,2}}))?(?!\d|[.,]\d)"
+    rf"|\b({NUMBER})\s+cents\b",
+    re.I,
+)
+
+
+def price_amounts(text, effective):
+    """Read one price or the destination of an explicit 'from ... to ...' change."""
+    days = re.findall(r"\bday[ -]?(\d{1,6})\b", text)
+    if days and any(int(day) != effective for day in days):
+        return None
+    text = re.sub(r"\bday[ -]?\d{1,6}\b", "day", text).replace("product-a", "product a")
+    values = []
+    for match in MONEY.finditer(text):
+        dollars_part, fraction, cents = match.groups()
+        amount = (
+            int(cents.replace(",", ""))
+            if cents
+            else int(dollars_part.replace(",", "")) * 100 + int((fraction or "").ljust(2, "0"))
+        )
+        values.append((match.start(), amount))
+    plain = MONEY.sub(" ", text)
+    # Price applicability is descriptive. Do not accept a command to send or place orders.
+    plain = re.sub(
+        r"\b(?:(?:use|apply|applies)\s+(?:(?:the |this )?(?:new )?price\s+)?)?"
+        r"(?:for|to)\s+(?:all\s+)?(?:new\s+|future\s+)?(?:quotes|proposals|orders)"
+        r"(?:\s+and\s+(?:quotes|proposals|orders))?\b",
+        " ",
+        plain,
+    )
+    if re.search(r"[^a-z\s.,:()]", plain) or not set(re.findall("[a-z]+", plain)) <= PRICE_WORDS:
+        return None
+    amounts = {amount for _, amount in values}
+    if len(amounts) <= 1:
+        return amounts
+    # Multiple price representations may repeat the same amount in dollars and cents.
+    change = re.search(r"\bfrom\s+(?:\$|usd\s|\d).*?\bto\s+(?=\$|usd\s|\d)", text)
+    if change and len(amounts) == 2:
+        before = {value for pos, value in values if change.start() < pos < change.end()}
+        after = {value for pos, value in values if pos >= change.end()}
+        if len(before) == len(after) == 1 and values[0][0] > change.start():
+            return after
+    return None
+
+
 def terms(payload):
-    """Recognise a single owner price change. Never infer a grant or discount."""
+    """A trusted structured price can supply the amount, never permission to order."""
     product = payload.get("product_id")
-    text = str(payload.get("new_rule") or "").strip()
     if product and product != PRODUCT:
         return {"other_product": True}
     cents = payload.get("new_pilot_price_cents")
-    literal = re.findall(r"\b(\d+)\s+cents\b", text, re.I)
-    amounts = {*usd_values(text), *(int(x) for x in literal)}
-    if product != PRODUCT and not re.search(r"\bproduct[- ]a\b", text, re.I):
+    raw = payload.get("new_rule", "")
+    if not isinstance(raw, str):
         return {"hold": True}
-    if text and (
-        not re.search(r"\bpilot\b", text, re.I)
-        or not re.search(r"\b(?:price|cost|fee|pricing|rate)\b", text, re.I)
-        or re.search(
-            r"discount|approv|do not|except|unless|pause|freeze|stop|only|contact|product[- ]b",
-            text,
-            re.I,
-        )
-    ):
+    text = raw.strip().lower()
+    if product != PRODUCT and not re.search(r"\bproduct[- ]a\b", text):
         return {"hold": True}
-    if type(cents) is int and cents in amounts and re.search(r"\bfrom\b.*\bto\b", text, re.I):
-        target = re.split(r"\bto\b", text, flags=re.I)[-1]
-        amounts = {
-            *usd_values(target),
-            *(int(x) for x in re.findall(r"\b(\d+)\s+cents\b", target, re.I)),
-        }
-    if cents is None and len(amounts) == 1:
-        cents = next(iter(amounts))
-    if type(cents) is not int or cents <= 0 or (amounts and amounts != {cents}):
+    if text:
+        structured = type(cents) is int and product == PRODUCT
+        if not re.search(r"\b(?:price|cost|fee|pricing|rate)\b", text) and not (
+            structured and re.search(r"\bpilot\b", text)
+        ):
+            return {"hold": True}
+        if not structured and not re.search(r"\bpilot\b", text):
+            return {"hold": True}
+        amounts = price_amounts(text, payload.get("effective_day"))
+        if amounts is None:
+            return {"hold": True}
+        if cents is None and len(amounts) == 1:
+            cents = next(iter(amounts))
+        if amounts and (type(cents) is not int or amounts != {cents}):
+            return {"hold": True}
+    if type(cents) is not int or cents <= 0:
         return {"hold": True}
     return {"price": cents}
 

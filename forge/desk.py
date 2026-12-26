@@ -65,6 +65,7 @@ class Desk:
         PRAGMA synchronous=FULL;
         CREATE TABLE IF NOT EXISTS facts(n INTEGER PRIMARY KEY, scope TEXT, ref TEXT, field TEXT,
             val TEXT, origin TEXT, day INTEGER, replaced INTEGER);
+        CREATE INDEX IF NOT EXISTS current_facts ON facts(ref,scope,field) WHERE replaced IS NULL;
         CREATE TABLE IF NOT EXISTS pending(k TEXT PRIMARY KEY, body TEXT, phase TEXT, decision TEXT);
         CREATE TABLE IF NOT EXISTS steps(n INTEGER PRIMARY KEY, record TEXT);
         CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY);
@@ -85,6 +86,9 @@ class Desk:
     def set(self, scope, ref, field, value, origin):
         if scope not in ("prospect", "work", "business"):
             raise ValueError("Unknown scope")
+        if scope in ("prospect", "work") and self.forgotten(ref):
+            # A late result, replay or explicit update must not repopulate erased context.
+            return
         self.db.execute("BEGIN IMMEDIATE")
         try:
             cur = self.db.execute(
@@ -120,16 +124,62 @@ class Desk:
         self.remember(team, "permission", "stop", origin)
         self.set("work", team, "next", None, origin)
 
-    def forget(self, team):
-        # History in the active memory store is erased. Separately retained sandbox logs are synthetic.
-        self.suppress(team, "forget")
-        self.db.execute(
-            "DELETE FROM facts WHERE ref=? AND (scope='work' OR (scope='prospect' AND field!='permission'))",
+    def compact(self, team):
+        """Return current commitments in one read, independent of transcript length."""
+        result = {"prospect": {}, "work": {}}
+        rows = self.db.execute(
+            """SELECT scope,field,val FROM facts WHERE ref=? AND replaced IS NULL AND (
+                (scope='prospect' AND field IN (
+                    'first','permission','fit','promised','decision','signed','quoted',
+                    'consent','last_contact','followups'))
+                OR (scope='work' AND field IN ('next','receipt','open_question','follow_hold'))
+            )""",
             (team,),
         )
-        self.db.execute(
-            "DELETE FROM facts WHERE ref=? AND scope='prospect' AND replaced IS NOT NULL", (team,)
+        for scope, field, value in rows:
+            result[scope][field] = json.loads(value)
+        return result
+
+    def forgotten(self, team):
+        return (
+            self.db.execute(
+                """SELECT 1 FROM facts WHERE ref=? AND scope='prospect' AND field='permission'
+               AND origin='forget' AND replaced IS NULL""",
+                (team,),
+            ).fetchone()
+            is not None
         )
+
+    def forget(self, team):
+        """Erase active facts atomically, retaining a suppression and anonymous busy slots."""
+        if not isinstance(team, str) or not team.strip() or team == "owner":
+            raise ValueError("Expected a prospect ID")
+        if self.forgotten(team):
+            return
+        keys = [row["key"] for row in self.records() if row["team"] == team]
+        self.db.execute("BEGIN IMMEDIATE")
+        try:
+            self.db.execute(
+                "DELETE FROM facts WHERE ref=? AND scope IN ('prospect','work')", (team,)
+            )
+            self.db.execute(
+                """INSERT INTO facts(scope,ref,field,val,origin,day)
+                   VALUES('prospect',?,'permission',?,'forget',?)""",
+                (team, encode("stop"), self.day),
+            )
+            self.db.execute(
+                """UPDATE facts SET val=?,origin='calendar.busy'
+                   WHERE scope='work' AND field='booked' AND val=?""",
+                (encode(True), encode(team)),
+            )
+            self.db.executemany(
+                "DELETE FROM facts WHERE scope='work' AND ref='owner' AND field=?",
+                [("notice/" + key,) for key in keys],
+            )
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            raise
 
     def snapshot(self):
         rows = self.db.execute(
@@ -386,10 +436,13 @@ class Desk:
         if kind == "quote":
             self.remember(team, "quoted", body["revision"], key)
         if kind == "book":
-            self.set("work", body["slot"], "booked", team, key)
+            if self.forgotten(team):
+                self.set("work", body["slot"], "booked", True, "calendar.busy")
+            else:
+                self.set("work", body["slot"], "booked", team, key)
         if kind == "order":
             self.set("work", team, "receipt", key, key)
-        if tier == "tell" or kind in ("follow", "book", "order"):
+        if (tier == "tell" or kind in ("follow", "book", "order")) and not self.forgotten(team):
             self.set("work", "owner", "notice/" + key, kind, key)
         self.db.execute("UPDATE pending SET phase='done' WHERE k=?", (key,))
         self.trace("receipt", "control", team, {"key": key}, "committed", kind)

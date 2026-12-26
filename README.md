@@ -2,22 +2,23 @@
 
 ForgeFlow runs a sales desk for two fictional pilot offers. The local exercise follows 30 teams over 28 simulated days. In the archived **market5** run, seven teams booked qualifying calls against a goal of three. Three pilots received an order receipt and a next-day update. Neither attendance nor delivery was verified.
 
-**Start with the [results](RESULTS.md), [owner report](evidence/market5/owner.md) and [limitations](CLAIMS.md).** The local results and the Sim Hours debrief describe different systems and data.
+**Start with the [results](RESULTS.md), [owner report](evidence/market5/owner.md), [before-and-after tests](evals/revision/README.md) and [limitations](CLAIMS.md).** The local results and the Sim Hours debrief describe different systems and data.
 
 ## 1. Check the project without contacting the market
 
 From this directory, use Python 3.12 on macOS or Linux. Python 3.11 is the minimum. The first check creates a virtual environment and may download the dependencies from [requirements.txt](requirements.txt) and [requirements-dev.txt](requirements-dev.txt). Leave credentials unset. Tests use temporary storage and local loopback servers.
 
 ```bash
-export FORGEFLOW_TRACING=false
-bash check.sh
-.venv/bin/python -B tools/verify_usage.py
-.venv/bin/python -B tools/replay_market5.py
-.venv/bin/python -B tools/verify_submission.py
+bash verify_revision.sh
 ```
 
+This command runs the [verification script](verify_revision.sh). The current code is tested locally against saved outputs. To rerun both code versions, use the [historical comparison instructions](evals/revision/README.md).
+
 - `check.sh` checks dependencies, Ruff, unit and integration tests and 11 frozen **rules-only** outputs. The booking total printed here belongs to that control.
-- `verify_usage.py` checks all 28 days and five roles against the archived reports.
+- `forgeflow_preflight.py` checks suppression, CRM outages, unapproved work and the global stop.
+- `verify_usage.py` reconciles each call with the daily role ledger and the original reports.
+- `verify_decisions.py` rebuilds the core, pricing and handoff [trial ledger](evals/revision/probe-trials.csv).
+- `verify_recovery.py` forces worker exits and compares five paired safety cases. `verify_memory.py` and `verify_platform.py` check corrections, forgetting, CRM handoffs, price changes and hostile mail.
 - `replay_market5.py` verifies the saved model inputs, choices, receipts, selected steps, scorecard and weekly snapshots. It runs the graph offline in temporary storage. It cannot measure current model quality. Use `--write` only when deliberately regenerating replay exports.
 - `verify_submission.py` checks the original report hashes, decision counts, owner controls and links between claims, receipts and state. It does not contact the linked Week 2 repository.
 

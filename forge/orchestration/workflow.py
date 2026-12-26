@@ -68,18 +68,13 @@ def approval(s: Event):
     return {"decision": answer["decision"]}
 
 
-def profile(runtime, team):
-    item = runtime.store.get(("prospects",), team)
-    return item.value if item else {}
-
-
 def build(env):
     d = env.desk
 
     def ask(s, role, **ctx):
         return env.team.ask(role, s["job"], **ctx)
 
-    def ingress(s: Event, runtime: Runtime):
+    def ingress(s: Event):
         t, kind = s["team"], s["kind"]
         if kind == "probe":
             return {"route": s["role"]}
@@ -106,7 +101,7 @@ def build(env):
                     return close_contact(t, boundary, "market.directory")
                 if concern.strip().endswith("?"):
                     d.set("work", t, "open_question", concern, "market.directory")
-            runtime.store.put(("prospects",), t, public)
+            d.save_profile(t, public)
             d.remember(t, "first", public["first"], "market.directory")
             d.remember(t, "permission", "open", "market.directory")
             d.remember(t, "promised", "Ask before booking.", "owner.intent")
@@ -115,9 +110,11 @@ def build(env):
             d.remember(t, "permission", "reply-only", "lab.inbound")
             d.remember(t, "fit", s["product"], "lab.verified_fit")
             return {"stage": "answered", "route": "lead"}
-        record = profile(runtime, t)
-        product = record.get("fit")
-        if not product or not d.receipt("intro/" + t):
+        current = d.compact(t)
+        facts = current["prospect"]
+        product = facts.get("fit")
+        intro = d.receipt("intro/" + t)
+        if not product or not intro or intro.get("product") != product:
             return finish("no eligible introduction")
         if kind == "reply":
             d.remember(t, "permission", "pending", "mail.received")
@@ -126,10 +123,10 @@ def build(env):
                 return close_contact(t, hard)
             return dict(stage="answered", product=product, route="lead")
         if kind == "pilot":
-            if d.get("work", t, "next") != s["day"] or not d.fact(t, "signed"):
+            if current["work"].get("next") != s["day"] or not facts.get("signed"):
                 return finish("no pilot due")
             return dict(stage="approved", product=product, route="lead")
-        if kind == "follow" and d.fact(t, "permission") == "open":
+        if kind == "follow" and facts.get("permission") == "open":
             return dict(stage="waiting", product=product, route="lead")
         return finish("ineligible")
 
@@ -208,13 +205,13 @@ def build(env):
             return close_contact(s["team"], "review")
         return {"route": result}
 
-    def research(s: Event, runtime: Runtime):
+    def research(s: Event):
         if s["kind"] == "probe":
             return probe(s, "research")
         if d.fact(s["team"], "permission") == "stop":
             return finish("contact blocked")
         t = s["team"]
-        record = profile(runtime, t)
+        record = d.profile(t)
         offers = research_offers(d, env.products, env.profile)
         product = ask(
             s,
@@ -229,20 +226,19 @@ def build(env):
         if not product:
             d.remember(t, "permission", "review", "unverified fit")
             return finish("unsupported or unclear fit")
-        runtime.store.put(("prospects",), t, dict(record, fit=product))
         d.remember(t, "fit", product, "research")
         return {"product": product, "stage": "verified", "route": "lead"}
 
-    def outreach(s: Event, runtime: Runtime):
+    def outreach(s: Event):
         if s["kind"] == "probe":
             return probe(s, "outreach")
         if d.fact(s["team"], "permission") == "stop":
             return finish("contact blocked")
         t, p = s["team"], s["product"]
-        record, offer = profile(runtime, t), d.offer(p)
+        record, offer = d.profile(t), d.offer(p)
         template = d.get("business", p, "template")
         other = d.get("business", p, "secondary")
-        if not template or d.fact(t, "permission") != "open":
+        if not template or record.get("permission") != "open" or record.get("fit") != p:
             return finish("no authorized outreach")
         what = s["kind"]
         alternate = QUESTIONS[other.split("/")[0]] if other else None
@@ -254,8 +250,8 @@ def build(env):
             need=record["need"],
             purpose=what,
             claim=offer["claim"],
-            permission=d.fact(t, "permission"),
-            prior=d.fact(t, "last_contact"),
+            permission=record["permission"],
+            prior=record.get("last_contact"),
             commitment=QUESTIONS[template.split("/")[0]],
             alternate=alternate,
             concern=record["objection"],
@@ -281,14 +277,15 @@ def build(env):
             return finish("contact blocked")
         t, p = s["team"], s["product"]
         offer = d.offer(p)
+        facts = d.compact(t)["prospect"]
         intent = ask(
             s,
             "conversation",
             team=t,
             reply=s["reply"],
             need=offer["need"],
-            permission=d.fact(t, "permission"),
-            open=d.fact(t, "promised"),
+            permission=facts.get("permission"),
+            open=facts.get("promised"),
         )
         if intent in ("stop", "decline", "injection", "review"):
             return close_contact(t, intent)
@@ -332,14 +329,15 @@ def build(env):
         if d.fact(s["team"], "permission") == "stop":
             return finish("contact blocked")
         t, p = s["team"], s["product"]
-        offer, receipt = d.offer(p), d.get("work", t, "receipt")
+        current = d.compact(t)
+        offer, receipt = d.offer(p), current["work"].get("receipt")
         decision = ask(
             s,
             "delivery",
             team=t,
             product=p,
-            signed=d.fact(t, "signed"),
-            permission=d.fact(t, "permission"),
+            signed=current["prospect"].get("signed"),
+            permission=current["prospect"].get("permission"),
             scope=offer["need"],
             receipt=receipt,
             status="check",
@@ -436,7 +434,7 @@ def build(env):
                 d.set("work", t, "next", d.day + 1, "factory.receipt")
             if action == "progress":
                 d.set("work", t, "next", None, "delivery.updated")
-        if t != "owner":
+        if t != "owner" and not d.forgotten(t):
             runtime.store.put(
                 ("activity", t),
                 s["job"],

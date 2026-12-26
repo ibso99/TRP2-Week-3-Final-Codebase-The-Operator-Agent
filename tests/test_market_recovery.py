@@ -176,7 +176,10 @@ class Recovery(IsolatedAsyncioTestCase):
         self.world.mode = "approved"
         await self.decision()
         self.assertFalse(self.orders())
-        self.assertIn("unverified", self.world.used("crm_upsert_lead")[-1]["reason"])
+        self.assertEqual(len(self.world.used("crm_upsert_lead")), 1)
+        self.assertIn("unverified", self.ledger.get("crm-stage:p1")["reasons"][-1])
+        self.assertFalse(self.ledger.get("review:p1"))
+        self.assertEqual(len(self.messages()), 1)
 
     async def test_late_approval_after_opt_out_is_ignored(self):
         await self.offer()

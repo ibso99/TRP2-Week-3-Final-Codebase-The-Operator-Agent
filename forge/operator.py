@@ -362,11 +362,54 @@ class Operator:
                 await self.stage(lead, "handed_to_owner", reason)
         return None
 
+    def note_stage_reason(self, lead, current, reason):
+        """Retain additional review context locally without repeating a CRM transition."""
+        if reason not in current["reasons"]:
+            current["reasons"].append(reason)
+            self.ledger.put("crm-stage:" + lead, current)
+
     async def stage(self, lead, stage, reason):
+        """One receipt per stage transition. An explanation is not a new handoff."""
+        marker = "crm-stage:" + lead
+        previous = self.ledger.get(marker)
+        if previous and previous["stage"] == stage:
+            self.note_stage_reason(lead, previous, reason)
+            return self.ledger.get(previous["receipt"])
+
+        # Qualification, booking and order each have one business key per lead.
+        # Redelivering a booking must not rewind a subsequent handoff.
+        sequence = previous["sequence"] + 1 if previous else 1
         key = f"stage:{lead}:{stage}"
         if stage == "handed_to_owner":
-            key += f":{hash_text(reason)}"
-        return await self.write(key, "crm_upsert_lead", lead_id=lead, stage=stage, reason=reason)
+            key += f":{sequence}"
+        receipt = f"done:{self.run}:{key}"
+        # Bind the first payload before dispatch so retries cannot change its reason.
+        pending = "crm-intent:" + key
+        original = self.ledger.get(pending)
+        if original is None:
+            done = self.ledger.get(receipt)
+            if done is not None:
+                return done
+            self.ledger.put(pending, reason)
+            original = reason
+        result = await self.write(
+            key, "crm_upsert_lead", lead_id=lead, stage=stage, reason=original
+        )
+        if result is None:
+            return None
+        if previous:
+            self.ledger.put(f"crm-history:{lead}:{previous['sequence']}", previous)
+        self.ledger.put(
+            marker,
+            {
+                "stage": stage,
+                "sequence": sequence,
+                "receipt": receipt,
+                "reasons": list(dict.fromkeys((original, reason))),
+            },
+        )
+        self.ledger.drop(pending)
+        return result
 
     # Agents
 
@@ -677,6 +720,34 @@ class Operator:
             print("Pilot review requested.", flush=True)
         await self.stage(lead, "handed_to_owner", reason)
 
+    def retired_request(self, lead, pilot):
+        # A redelivered request cannot authorize a new quote after a price change.
+        return "retired-pilot:" + digest([lead, pilot["person"], pilot["week"], pilot["request"]])
+
+    def retire_review(self, lead):
+        """Do not revive a closed ticket from the cached request receipt on replay."""
+        pilot = self.ledger.get("pilot:" + lead)
+        if pilot:
+            self.ledger.put(self.retired_request(lead, pilot), True)
+        self.ledger.drop("review:" + lead)
+        self.ledger.drop("pilot:" + lead)
+
+    def expire_reviews(self):
+        """A price revision invalidates stale permission without initiating any contact."""
+        current = self.terms.active()
+        if not current:
+            return
+        for key, ticket in self.ledger.under("review:"):
+            if current.get("price") == ticket["proposal"]["amount"]:
+                continue
+            lead = key.removeprefix("review:")
+            handoff = self.ledger.get("crm-stage:" + lead)
+            if handoff and handoff["stage"] == "handed_to_owner":
+                self.note_stage_reason(
+                    lead, handoff, "Pilot terms changed. Obtain a new signed agreement."
+                )
+            self.retire_review(lead)
+
     async def reconcile(self, approval=None):
         for key, ticket in self.ledger.under("review:"):
             if approval and ticket["id"] != approval:
@@ -698,8 +769,7 @@ class Operator:
                     "handed_to_owner",
                     "Pilot terms changed. Discard the old approval and obtain a new signed agreement.",
                 )
-                self.ledger.drop(key)
-                self.ledger.drop("pilot:" + lead)
+                self.retire_review(lead)
                 continue
             out = await self.call("teamchat_get_approval", approval_id=ticket["id"])
             if out["error"] or transient(out["value"]):
@@ -720,7 +790,8 @@ class Operator:
                     "handed_to_owner",
                     f"Pilot approval {decision}. Do not place an order. Obtain signed scope and explicit approval.",
                 )
-                self.ledger.drop("pilot:" + lead)
+                self.retire_review(lead)
+                continue
             self.ledger.drop(key)
 
     async def advance(self, lead, *, verified=None, expected=None):
@@ -742,6 +813,9 @@ class Operator:
         # A retried event cannot create its own authority. Only a separately
         # verified approval for this exact scope, buyer and price can unlock it.
         scope = order_scope(self.run, lead, pilot, price)
+        if self.ledger.get(self.retired_request(lead, pilot)):
+            self.ledger.drop("pilot:" + lead)
+            return
         if expected and scope != expected:
             await self.stage(
                 lead, "handed_to_owner", "Price changed during approval. Reconfirm current terms."
@@ -881,13 +955,16 @@ class Operator:
         if self.ep.current() != (self.run, "active"):
             return
         origin = getattr(self.ep, "market_origin", None)
-        if origin or type(payload.get("day")) is int:
+        day = payload.get("day") if kind in {"tick", "owner.changed"} else None
+        if (origin and instant(now) >= origin) or (type(day) is int and day >= 0):
             self.ledger.put("clock-known", True)
-        self.terms.clock(now, payload.get("day") if kind == "tick" else None, origin)
+        self.terms.clock(now, day, origin)
         if kind == "owner.changed":
             self.terms.record(payload, now)
+        self.expire_reviews()
+        if kind == "owner.changed":
             await self.brief()
-            print("Owner change received. Terms", self.terms.active(), flush=True)
+            print("Owner terms updated. No outbound action.", flush=True)
             return
         person = stop_person(kind, payload)
         if person:

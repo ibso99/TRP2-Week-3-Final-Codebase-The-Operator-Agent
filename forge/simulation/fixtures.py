@@ -40,6 +40,8 @@ def _record(team, offer, purpose):
 
 def incoming(env, team, age):
     """The fixture supplies a separate consent record alongside some simulated replies."""
+    if env.desk.forgotten(team):
+        return None
     profile = env.accounts[team]
     behavior = profile["behavior"]
     if age != (18 if behavior == "returns_late" else 1) or behavior not in WORDS:
